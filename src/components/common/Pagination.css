@@ -1,0 +1,60 @@
+/* =====================================================================
+   أنماط مكوّن ترقيم الصفحات (Pagination)
+   معزولة تحت الصنف الجذر .pagination (مطابقة لـ Pagination.module.css).
+   ===================================================================== */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: var(--spacing-3xl);
+  gap: var(--spacing-sm);
+}
+
+.pagination .pageItem {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 600;
+  color: var(--neutral-600);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.pagination .pageItem:hover {
+  background-color: var(--neutral-100);
+  color: var(--secondary-900);
+}
+
+.pagination .pageItem.active {
+  background-color: var(--primary-500);
+  color: white;
+  pointer-events: none;
+}
+
+.pagination .pageArrow {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-900);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  border-radius: 50%;
+}
+
+.pagination .pageArrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pagination .pageArrow:hover {
+  background-color: var(--neutral-100);
+  color: var(--primary-500);
+}

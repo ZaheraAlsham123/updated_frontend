@@ -1,0 +1,15 @@
+/* =====================================================================
+   أنماط صفحة العنصر النائب (PlaceholderPage) — معزولة تحت .placeholder-page
+   تملأ الشاشة رأسياً وتوسّط بطاقة الحالة الفارغة، بخلفية ناعمة مطابقة للهوية.
+   ===================================================================== */
+
+.placeholder-page {
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 15% 15%, var(--primary-50) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, var(--accent-50) 0%, transparent 45%),
+    var(--background);
+}

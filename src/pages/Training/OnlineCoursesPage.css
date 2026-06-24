@@ -1,0 +1,652 @@
+/* =====================================================================
+   أنماط صفحة الدورات الأونلاين التفاعلية (OnlineCoursesPage)
+   معزولة تحت الصنف الجذر .online-courses-page.
+   المصدر: online-courses.module.css (منقول حرفياً مع إضافة بادئة العزل).
+   الأصناف العامة (container، btn-*) تبقى عامة في global.css.
+   ملاحظة: أنماط الصنف الجذر (.container الأصلي) نُقلت إلى .online-courses-page.
+   ===================================================================== */
+
+.online-courses-page {
+  padding-bottom: var(--spacing-4xl);
+}
+
+/* ===================== قسم الـ Hero ===================== */
+.online-courses-page .hero {
+  padding: var(--spacing-3xl) 0;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--primary-50) 100%);
+  overflow: hidden;
+}
+
+.online-courses-page .heroContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-3xl);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .online-courses-page .heroContainer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.online-courses-page .heroContent {
+  max-width: 600px;
+}
+
+@media (max-width: 1023px) {
+  .online-courses-page .heroContent {
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .online-courses-page .subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .online-courses-page .heroContainer {
+    gap: var(--spacing-xl);
+  }
+}
+
+.online-courses-page .badge {
+  display: inline-block;
+  background-color: var(--accent-50);
+  color: var(--accent-700);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: var(--text-body2);
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  border: 1px solid rgba(198, 156, 56, 0.3);
+}
+
+.online-courses-page .title {
+  margin-bottom: var(--spacing-lg);
+  color: var(--secondary-900);
+  font-size: var(--text-h1);
+}
+
+.online-courses-page .highlight {
+  color: var(--primary-500);
+}
+
+.online-courses-page .subtitle {
+  font-size: var(--text-body1);
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-2xl);
+  line-height: 1.8;
+}
+
+.online-courses-page .heroVisual {
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.online-courses-page .heroImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-xl);
+}
+
+.online-courses-page .heroImageContainer {
+  position: relative;
+  z-index: 2;
+  border: 10px solid #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  width: 100%;
+}
+
+.online-courses-page .heroImage {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.online-courses-page .decorativeShape1 {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  width: 120px;
+  height: 120px;
+  border: 4px dashed var(--accent-300);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.online-courses-page .decorativeShape3 {
+  position: absolute;
+  top: 50%;
+  right: -20px;
+  width: 60px;
+  height: 60px;
+  background-color: var(--primary-100);
+  border-radius: 50%;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+.online-courses-page .mainContent {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--spacing-2xl);
+  padding: var(--spacing-2xl) 0;
+}
+
+@media (max-width: 992px) {
+  .online-courses-page .mainContent {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===================== الشريط الجانبي للفلاتر ===================== */
+.online-courses-page .sidebar {
+  background-color: var(--surface);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--neutral-300);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.online-courses-page .filterGroup {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--neutral-300);
+}
+
+.online-courses-page .filterGroup:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.online-courses-page .filterGroup h3 {
+  font-size: 16px;
+  color: var(--secondary-700);
+  margin-bottom: var(--spacing-md);
+}
+
+.online-courses-page .filterLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--neutral-500);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.online-courses-page .filterLabel:hover {
+  color: var(--primary-600);
+}
+
+/* ===================== فلاتر متقدّمة ===================== */
+.online-courses-page .datePicker {
+  width: 100%;
+  padding: 12px 4px 12px 8px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--secondary-700);
+  outline: none;
+  transition: border-color 0.2s;
+  background-color: var(--surface);
+  font-weight: 500;
+}
+
+.online-courses-page .datePicker:focus {
+  border-color: var(--primary-500);
+  box-shadow: 0 10px 30px rgba(0, 156, 117, 0.12), 0 0 0 4px rgba(0, 156, 117, 0.1);
+}
+
+.online-courses-page .priceSliderContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.online-courses-page .priceSlider {
+  width: 100%;
+  accent-color: var(--primary-500);
+}
+
+.online-courses-page .priceValue {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-600);
+  text-align: left;
+}
+
+.online-courses-page .coursesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-xl);
+  perspective: 1000px;
+}
+
+@media (max-width: 1200px) {
+  .online-courses-page .coursesGrid {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .online-courses-page .coursesGrid {
+    grid-template-columns: 1fr;
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+}
+
+.online-courses-page .courseCard {
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--neutral-100);
+  overflow: hidden;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.online-courses-page .courseCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ===================== غلاف بطاقة الدورة الأونلاين ===================== */
+.online-courses-page .courseCoverOnline {
+  height: 210px;
+  background: #059669;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: white;
+}
+
+.online-courses-page .coverPattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.online-courses-page .coverCircle {
+  position: absolute;
+  right: -20px;
+  top: -40px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: #fff;
+  opacity: 0.1;
+}
+
+.online-courses-page .coverCircle2 {
+  position: absolute;
+  left: -40px;
+  bottom: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background-color: #fff;
+  opacity: 0.05;
+}
+
+.online-courses-page .coverInstructorOnline {
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  width: 40%;
+  max-width: 150px;
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+}
+
+.online-courses-page .coverInstructorOnline img {
+  width: 100%;
+  height: 95%;
+  object-fit: cover;
+  object-position: top;
+  filter: drop-shadow(4px 4px 10px rgba(0, 0, 0, 0.2));
+}
+
+.online-courses-page .coverContentOnline {
+  position: relative;
+  z-index: 3;
+  width: 60%;
+  height: 100%;
+  margin-right: 0;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 15px;
+}
+
+.online-courses-page .coverLogo {
+  height: 50px;
+  margin-bottom: 8px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.online-courses-page .coverTitle {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+  margin-bottom: var(--spacing-xs);
+  margin-top: var(--spacing-md);
+  margin-left: 8px;
+  color: white;
+}
+
+
+.online-courses-page .coverSubtitle {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: auto;
+}
+
+.online-courses-page .coverBadge {
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
+
+.online-courses-page .liveDot {
+  width: 8px;
+  height: 8px;
+  background-color: #EF4444;
+  /* Red dot */
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.online-courses-page .cardContent {
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.online-courses-page .courseTypeOnline {
+  display: inline-block;
+  color: white;
+  background-color: #059669;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  align-self: flex-start;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
+}
+
+.online-courses-page .courseTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--secondary-700);
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.4;
+}
+
+.online-courses-page .courseDescription {
+  font-size: 13px;
+  color: var(--neutral-500);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-md);
+  flex-grow: 1;
+}
+
+.online-courses-page .trainerInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px dashed var(--neutral-300);
+}
+
+.online-courses-page .trainerImage {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary-100);
+}
+
+.online-courses-page .trainerName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secondary-500);
+}
+
+.online-courses-page .metaInfo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.online-courses-page .metaItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--neutral-500);
+  font-weight: 500;
+}
+
+.online-courses-page .metaIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--primary-500);
+}
+
+.online-courses-page .cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--neutral-300);
+}
+
+.online-courses-page .priceContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.online-courses-page .originalPrice {
+  font-size: 14px;
+  color: var(--neutral-500);
+  text-decoration: line-through;
+}
+
+.online-courses-page .currentPrice {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary-600);
+}
+
+.online-courses-page .detailsBtn {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+/* ===================== ترقيم الصفحات ===================== */
+.online-courses-page .pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: var(--spacing-3xl);
+  gap: var(--spacing-sm);
+}
+
+.online-courses-page .pageItem {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 600;
+  color: var(--neutral-600);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.online-courses-page .pageItem:hover {
+  background-color: var(--neutral-100);
+  color: var(--secondary-900);
+}
+
+.online-courses-page .pageItem.active {
+  background-color: var(--primary-500);
+  color: white;
+}
+
+.online-courses-page .pageArrow {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-900);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.online-courses-page .pageArrow:hover {
+  color: var(--primary-500);
+}
+
+/* ===================== شريط البحث ===================== */
+.online-courses-page .searchSection {
+  padding: var(--spacing-xl) 0;
+  margin-top: var(--spacing-xl);
+}
+
+.online-courses-page .searchContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.online-courses-page .searchWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  align-items: center;
+}
+
+.online-courses-page .searchInput {
+  width: 100%;
+  padding: 18px 24px;
+  padding-right: 60px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--neutral-100);
+  background-color: var(--surface);
+  font-size: 18px;
+  color: var(--secondary-900);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: all var(--transition-normal);
+}
+
+.online-courses-page .searchInput:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 10px 30px rgba(0, 156, 117, 0.12), 0 0 0 4px rgba(0, 156, 117, 0.1);
+}
+
+.online-courses-page .searchInput::placeholder {
+  color: var(--neutral-400);
+}
+
+.online-courses-page .searchIcon {
+  position: absolute;
+  right: 24px;
+  width: 26px;
+  height: 26px;
+  color: var(--primary-500);
+  pointer-events: none;
+}
+
+.online-courses-page .searchButton {
+  position: absolute;
+  left: 10px;
+  background-color: var(--primary-500);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 12px 36px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.online-courses-page .searchButton:hover {
+  background-color: var(--primary-700);
+}
+
+@media (max-width: 480px) {
+  .online-courses-page .heroContainer {
+    gap: var(--spacing-xs);
+  }
+
+  .online-courses-page .heroImageWrapper {
+    padding: var(--spacing-xs);
+  }
+
+  .online-courses-page .subtitle {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .online-courses-page .searchInput {
+    font-size: 14px;
+    padding-right: 50px;
+  }
+
+  .online-courses-page .searchButton {
+    padding: 12px 24px;
+    font-weight: 400;
+    font-size: 14px;
+  }
+}

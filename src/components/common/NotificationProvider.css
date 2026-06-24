@@ -1,0 +1,186 @@
+/* =====================================================================
+   أنماط نظام الإشعارات العامة (NotificationProvider)
+   معزولة تحت الصنف الجذر .app-notifications.
+   حاوية ثابتة أعلى الشاشة تكدّس الإشعارات عمودياً، مع حركات دخول سلسة
+   وشريط تقدّم يوضّح الوقت المتبقّي قبل الاختفاء التلقائي.
+   ===================================================================== */
+
+.app-notifications {
+  position: fixed;
+  top: var(--spacing-lg);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 11000; /* أعلى من الهيدر وودجت واتساب */
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--spacing-lg));
+  pointer-events: none; /* الحاوية شفافة للنقر، البطاقات وحدها تتلقّى النقر */
+}
+
+/* بطاقة الإشعار */
+.app-notifications .notificationToast {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  min-width: 300px;
+  max-width: 420px;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--surface);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 30px rgba(13, 27, 46, 0.18);
+  overflow: hidden;
+  animation: notif-slide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* شريط لوني جانبي يدلّ على نوع الإشعار (في RTL: الحافة اليمنى) */
+.app-notifications .notificationToast::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+}
+
+.app-notifications .notificationToast.success::before { background-color: var(--success); }
+.app-notifications .notificationToast.info::before { background-color: var(--secondary-500); }
+.app-notifications .notificationToast.error::before { background-color: var(--error); }
+
+/* دائرة الأيقونة */
+.app-notifications .toastIcon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-notifications .toastIcon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.app-notifications .notificationToast.success .toastIcon {
+  background-color: var(--primary-50);
+  color: var(--success);
+}
+
+.app-notifications .notificationToast.info .toastIcon {
+  background-color: var(--secondary-50);
+  color: var(--secondary-500);
+}
+
+.app-notifications .notificationToast.error .toastIcon {
+  background-color: #FEE2E2;
+  color: var(--error);
+}
+
+/* نص الإشعار */
+.app-notifications .toastBody {
+  flex: 1;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.app-notifications .toastTitle {
+  margin: 0;
+  font-size: var(--text-body1);
+  font-weight: 700;
+  color: var(--secondary-900);
+  line-height: 1.4;
+}
+
+.app-notifications .toastMessage {
+  margin: 4px 0 0;
+  font-size: var(--text-body2);
+  color: var(--neutral-600);
+  line-height: 1.6;
+}
+
+/* زر الإغلاق */
+.app-notifications .toastClose {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: var(--neutral-400);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.app-notifications .toastClose svg {
+  width: 18px;
+  height: 18px;
+}
+
+.app-notifications .toastClose:hover {
+  color: var(--secondary-900);
+  background-color: var(--neutral-100);
+}
+
+/* شريط التقدّم السفلي */
+.app-notifications .toastProgress {
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: right; /* في RTL: يبدأ التفريغ من جهة البداية */
+  animation-name: notif-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.app-notifications .notificationToast.success .toastProgress { background-color: var(--success); }
+.app-notifications .notificationToast.info .toastProgress { background-color: var(--secondary-500); }
+.app-notifications .notificationToast.error .toastProgress { background-color: var(--error); }
+
+@keyframes notif-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes notif-progress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* الهاتف: توسيع البطاقة لتملأ العرض المتاح */
+@media (max-width: 480px) {
+  .app-notifications {
+    left: var(--spacing-md);
+    right: var(--spacing-md);
+    transform: none;
+    width: auto;
+    max-width: none;
+  }
+
+  .app-notifications .notificationToast {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+  }
+}
+
+/* احترام تفضيل تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  .app-notifications .notificationToast { animation: none; }
+  .app-notifications .toastProgress { animation: none; }
+}

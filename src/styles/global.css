@@ -1,0 +1,142 @@
+/* =====================================================================
+   الأنماط العامة (Global Styles)
+   ---------------------------------------------------------------------
+   إعادة الضبط (reset)، أنماط الجسم والعناوين، وأدوات مشتركة عامة مثل
+   .container و .btn-primary و .btn-secondary. هذه الأصناف عامة وتُستخدم
+   في كل الصفحات (لذلك لم نضع لها بادئة خاصة بصفحة معيّنة).
+   يعتمد هذا الملف على متغيّرات tokens.css.
+   ===================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+}
+
+body {
+  font-family: var(--font-tajawal), 'Tajawal', sans-serif;
+  background-color: var(--background);
+  color: var(--secondary-900);
+  line-height: 1.6;
+  direction: rtl;
+  /* العربية افتراضياً */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-width: 320px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--secondary-500);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: var(--text-h1);
+}
+
+h2 {
+  font-size: var(--text-h2);
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: var(--text-h3);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* أدوات مشتركة (Utilities) */
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+/* لوحي (Tablet) */
+@media (min-width: 800px) {
+  .container {
+    max-width: 800px;
+    padding: 0 var(--spacing-xl);
+  }
+}
+
+/* محمول (Laptop) */
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+    padding: 0 var(--spacing-xl);
+  }
+}
+
+/* مكتبي (Desktop) */
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1200px;
+    padding: 0 var(--spacing-3xl);
+  }
+}
+
+/* الشاشات الكبيرة (Large Screens) */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1440px;
+  }
+}
+
+.btn-primary {
+  background-color: var(--primary-500);
+  color: white;
+  padding: var(--spacing-sm) var(--spacing-xl);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-700);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--primary-500);
+  padding: var(--spacing-sm) var(--spacing-xl);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  border: 1.5px solid var(--primary-500);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--primary-100);
+}
+
+/* إخفاء الدوائر الذهبية المتقطّعة من كل أقسام الـ Hero */
+[class*="decorativeShape1"] {
+  display: none !important;
+}

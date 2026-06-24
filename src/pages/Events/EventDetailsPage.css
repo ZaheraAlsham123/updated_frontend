@@ -1,0 +1,390 @@
+/* ===================================================================
+   أنماط صفحة تفاصيل الفعالية (EventDetailsPage)
+   معزولة تحت الصنف الجذر .event-details-page.
+   منقولة حرفياً من event-details.module.css مع تسبيق كل محدِّد بالجذر.
+   ملاحظة: صنف الغلاف الأعلى (.pageWrapper في المصدر) أصبح .event-details-page.
+   (لا توجد @keyframes في المصدر؛ البادئة المخصّصة evd- محجوزة لو لزمت لاحقاً.)
+   =================================================================== */
+
+.event-details-page {
+  background-color: var(--background);
+  min-height: 100vh;
+}
+
+/* Hero Section */
+.event-details-page .hero {
+  position: relative;
+  height: 50vh;
+  min-height: 400px;
+  max-height: 600px;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: var(--spacing-3xl);
+  overflow: hidden;
+  background-color: var(--secondary-900);
+}
+
+.event-details-page .heroBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.event-details-page .heroBackground::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(11, 23, 39, 0.95) 0%, rgba(11, 23, 39, 0.5) 60%, rgba(11, 23, 39, 0.3) 100%);
+}
+
+.event-details-page .heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.event-details-page .heroContainer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.event-details-page .badge {
+  display: inline-block;
+  background-color: var(--primary-500);
+  color: white;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: var(--spacing-lg);
+  box-shadow: 0 4px 12px rgba(0, 156, 117, 0.3);
+}
+
+.event-details-page .title {
+  font-size: var(--text-h1);
+  color: white;
+  margin-bottom: var(--spacing-md);
+  max-width: 900px;
+  line-height: 1.3;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.event-details-page .metaInfo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xl);
+  margin-top: var(--spacing-xl);
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.event-details-page .metaItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.event-details-page .metaIcon {
+  width: 20px;
+  height: 20px;
+  color: white;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
+}
+
+/* Main Content Layout */
+.event-details-page .contentSection {
+  padding: var(--spacing-3xl) 0;
+  background-color: var(--background);
+}
+
+.event-details-page .layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-3xl);
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .event-details-page .layout {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+    gap: 120px;
+  }
+}
+
+.event-details-page .mainColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3xl);
+}
+
+/* Text Content */
+.event-details-page .textContent {
+  font-size: 18px;
+  line-height: 1.9;
+  color: var(--secondary-800);
+}
+
+.event-details-page .textContent p {
+  margin-bottom: var(--spacing-lg);
+}
+
+.event-details-page .textContent h2 {
+  font-size: 24px;
+  color: var(--secondary-900);
+  margin-top: var(--spacing-2xl);
+  margin-bottom: var(--spacing-md);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.event-details-page .textContent h2::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 24px;
+  background-color: var(--primary-500);
+  border-radius: 4px;
+}
+
+/* Masonry Photo Gallery */
+.event-details-page .gallerySection {
+  margin-top: var(--spacing-xl);
+}
+
+.event-details-page .galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 250px;
+  gap: 16px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.event-details-page .galleryImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+/* Make the first image span 2 columns and 2 rows for masonry effect */
+.event-details-page .galleryImageWrapper:nth-child(1) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* Make the third image span 2 columns if there's odd number, or just normal */
+.event-details-page .galleryImageWrapper:nth-child(4) {
+  grid-column: span 2;
+}
+
+.event-details-page .galleryImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.event-details-page .galleryImageWrapper:hover .galleryImage {
+  transform: scale(1.05);
+}
+
+.event-details-page .galleryOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(11, 23, 39, 0.4);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.event-details-page .galleryImageWrapper:hover .galleryOverlay {
+  opacity: 1;
+}
+
+.event-details-page .zoomIcon {
+  width: 40px;
+  height: 40px;
+  color: white;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+  padding: 8px;
+  border-radius: 50%;
+}
+
+/* Social Share */
+.event-details-page .shareSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-2xl) 0;
+  margin-top: var(--spacing-3xl);
+  border-top: 1px solid var(--neutral-200);
+}
+
+.event-details-page .shareTitle {
+  font-weight: 700;
+  color: var(--secondary-900);
+  font-size: 16px;
+}
+
+.event-details-page .shareBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--surface);
+  border: 1px solid var(--neutral-300);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-700);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.event-details-page .shareBtn:hover {
+  background-color: var(--primary-50);
+  border-color: var(--primary-300);
+  color: var(--primary-600);
+  transform: translateY(-2px);
+}
+
+/* Sidebar */
+.event-details-page .sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  position: sticky;
+  top: 100px;
+}
+
+.event-details-page .sidebarWidget {
+  background-color: var(--surface);
+  border: 1px solid var(--neutral-100);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xl);
+  box-shadow: 5 5px 5px rgba(0, 0, 0, 0.025);
+}
+
+.event-details-page .sidebarTitle {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 2px solid var(--neutral-100);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.event-details-page .sidebarTitle::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  background-color: var(--primary-500);
+  border-radius: 4px;
+}
+
+.event-details-page .sidebarEventsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.event-details-page .sidebarEventCard {
+  display: flex;
+  gap: 12px;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.event-details-page .sidebarEventCard:hover {
+
+  background-color: var(--primary-50);
+  border-color: var(--primary-500);
+}
+
+.event-details-page .sidebarEventImage {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.event-details-page .sidebarEventContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.event-details-page .sidebarEventCategory {
+  font-size: 11px;
+  color: var(--primary-600);
+  font-weight: 700;
+  margin-bottom: 6px;
+  background: var(--primary-50);
+  padding: 2px 8px;
+  border-radius: 20px;
+  align-self: flex-start;
+}
+
+.event-details-page .sidebarEventTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--secondary-800);
+  line-height: 1.5;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+.event-details-page .sidebarEventCard:hover .sidebarEventTitle {
+  color: var(--primary-600);
+}
+
+/* كتلة "غير موجود" البديلة عن notFound() */
+.event-details-page .notFound {
+  text-align: center;
+  padding: var(--spacing-3xl) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.event-details-page .notFound h1 {
+  font-size: var(--text-h2);
+  color: var(--secondary-900);
+}
+
+.event-details-page .notFound p {
+  font-size: var(--text-body1);
+  color: var(--neutral-600);
+}
