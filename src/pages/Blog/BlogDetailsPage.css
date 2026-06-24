@@ -1,0 +1,326 @@
+/* ===================================================================
+   أنماط صفحة تفاصيل المقال (BlogDetailsPage)
+   معزولة تحت الصنف الجذر .blog-details-page
+   منقولة حرفياً من blog-details.module.css في مشروع Next مع تسبيق كل
+   المحدِّدات بالجذر للحفاظ على التطابق البصري الكامل (الترويسة،
+   الصورة البارزة، محتوى المقال، المشاركة، الشريط الجانبي).
+   الأصناف العامة (container، btn-primary...) تُركت دون تسبيق.
+   =================================================================== */
+
+.blog-details-page {
+  background-color: var(--background);
+  min-height: 100vh;
+  padding-bottom: var(--spacing-3xl);
+}
+
+.blog-details-page .layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-3xl);
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .blog-details-page .layout {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+    gap: 120px;
+  }
+}
+
+.blog-details-page .mainColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Article Header */
+.blog-details-page .articleHeader {
+  padding: 0 0 var(--spacing-xl);
+  background-color: var(--background);
+  text-align: right;
+}
+
+.blog-details-page .categoryBadge {
+  display: inline-block;
+  background-color: var(--primary-50);
+  color: var(--primary-700);
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: var(--spacing-lg);
+  border: 1px solid var(--primary-200);
+}
+
+.blog-details-page .title {
+  font-size: 42px;
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-xl);
+  line-height: 1.4;
+  font-weight: 900;
+}
+
+.blog-details-page .metaInfo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--spacing-2xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--neutral-200);
+}
+
+.blog-details-page .authorProfile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.blog-details-page .authorImage {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--neutral-200);
+}
+
+.blog-details-page .authorDetails {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+}
+
+.blog-details-page .authorName {
+  font-weight: 700;
+  color: var(--secondary-900);
+  font-size: 18px;
+}
+
+.blog-details-page .publishDate {
+  font-size: 14px;
+  color: var(--neutral-500);
+}
+
+
+
+/* Featured Image */
+.blog-details-page .featuredImageWrapper {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: var(--spacing-3xl);
+  box-shadow: var(--shadow-md);
+}
+
+.blog-details-page .featuredImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Article Content */
+.blog-details-page .articleBody {
+  font-size: 20px;
+  line-height: 1.9;
+  color: var(--secondary-800);
+  font-family: var(--font-primary), sans-serif;
+}
+
+.blog-details-page .articleBody p {
+  margin-bottom: var(--spacing-xl);
+}
+
+.blog-details-page .articleBody h2 {
+  font-size: 28px;
+  color: var(--secondary-900);
+  margin-top: var(--spacing-3xl);
+  margin-bottom: var(--spacing-lg);
+  font-weight: 800;
+}
+
+.blog-details-page .articleBody h3 {
+  font-size: 22px;
+  color: var(--secondary-900);
+  margin-top: var(--spacing-2xl);
+  margin-bottom: var(--spacing-md);
+  font-weight: 700;
+}
+
+.blog-details-page .articleQuote {
+  margin: var(--spacing-2xl) 0;
+  padding: var(--spacing-xl);
+  border-right: 4px solid var(--primary-500);
+  background-color: var(--primary-50);
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary-800);
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.blog-details-page .inlineImage {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  margin: var(--spacing-2xl) 0;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Share Section */
+.blog-details-page .shareSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-2xl) 0;
+  margin-top: var(--spacing-3xl);
+  border-top: 1px solid var(--neutral-200);
+}
+
+.blog-details-page .shareTitle {
+  font-weight: 700;
+  color: var(--secondary-900);
+  font-size: 16px;
+}
+
+.blog-details-page .shareBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--surface);
+  border: 1px solid var(--neutral-300);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-700);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.blog-details-page .shareBtn:hover {
+  background-color: var(--primary-50);
+  border-color: var(--primary-300);
+  color: var(--primary-600);
+  transform: translateY(-2px);
+}
+
+/* Sidebar */
+.blog-details-page .sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+  position: sticky;
+  top: 100px;
+}
+
+.blog-details-page .sidebarWidget {
+  background-color: var(--surface);
+  border: 1px solid var(--neutral-100);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xl);
+  box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.025);
+}
+
+.blog-details-page .sidebarTitle {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 2px solid var(--neutral-100);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.blog-details-page .sidebarTitle::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  background-color: var(--primary-500);
+  border-radius: 4px;
+}
+
+.blog-details-page .sidebarEventsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.blog-details-page .sidebarEventCard {
+  display: flex;
+  gap: 12px;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.blog-details-page .sidebarEventCard:hover {
+  background-color: var(--primary-50);
+  border-color: var(--primary-500);
+}
+
+.blog-details-page .sidebarEventImage {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.blog-details-page .sidebarEventContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.blog-details-page .sidebarEventCategory {
+  font-size: 11px;
+  color: var(--primary-600);
+  font-weight: 700;
+  margin-bottom: 6px;
+  background: var(--primary-50);
+  padding: 2px 8px;
+  border-radius: 20px;
+  align-self: flex-start;
+}
+
+.blog-details-page .sidebarEventTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--secondary-800);
+  line-height: 1.5;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+.blog-details-page .sidebarEventCard:hover .sidebarEventTitle {
+  color: var(--primary-600);
+}
+
+@media (max-width: 480px) {
+  .blog-details-page .title {
+    font-size: 28px;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .blog-details-page .articleBody {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .blog-details-page .articleQuote {
+    padding: var(--spacing-lg);
+
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.8;
+  }
+
+}

@@ -1,0 +1,118 @@
+/* =====================================================================
+   أنماط حركة الانتقال بشعار الأكاديمية (LogoTransition)
+   ===================================================================== */
+
+.logo-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999; /* يجب أن تكون فوق كل شيء */
+  background: var(--surface); /* استخدام خلفية surface حسب طلب المستخدم */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: all;
+}
+
+/* حركة الدخول: تبدأ بـ opacity 0 ثم تصبح 1 */
+.logo-transition-overlay.fade-in {
+  animation: lt-fade-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* حركة الخروج: تبدأ بـ 1 ثم تصبح 0 */
+.logo-transition-overlay.fade-out {
+  animation: lt-fade-out 0.6s cubic-bezier(0.8, 0.2, 0.2, 1) forwards;
+}
+
+.transition-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px; /* مسافة أوسع قليلاً بين اللوجو والنقاط */
+}
+
+.transition-logo {
+  height: 110px;
+  object-fit: contain;
+  /* ظل خفيف جداً نظراً لأن الخلفية فاتحة */
+  filter: drop-shadow(0 4px 15px rgba(0, 0, 0, 0.05));
+  animation: lt-scale-pulse 2.5s ease-in-out infinite;
+}
+
+/* ================= النقاط المتحركة (Loader Dots) ================= */
+.loader-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-dots .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--neutral-300); /* رمادي افتراضي */
+  animation: lt-elegant-wave-color 1.5s infinite ease-in-out;
+}
+
+.loader-dots .dot-1 {
+  animation-delay: 0s;
+}
+
+.loader-dots .dot-2 {
+  animation-delay: 0.2s;
+}
+
+.loader-dots .dot-3 {
+  animation-delay: 0.4s;
+}
+
+/* ================= Keyframes ================= */
+
+@keyframes lt-fade-in {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(10px);
+  }
+}
+
+@keyframes lt-fade-out {
+  from {
+    opacity: 1;
+    backdrop-filter: blur(10px);
+  }
+  to {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+}
+
+@keyframes lt-scale-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* حركة أمواج وتغير اللون من الرمادي للأخضر (Primary) */
+@keyframes lt-elegant-wave-color {
+  0%, 100% {
+    transform: translateY(0) scale(0.8);
+    background-color: var(--neutral-300); /* لون رمادي */
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-8px) scale(1.1);
+    background-color: var(--primary-500); /* تلون أخضر */
+    opacity: 1;
+    box-shadow: 0 4px 10px rgba(0, 156, 117, 0.2); /* توهج أخضر خفيف */
+  }
+}

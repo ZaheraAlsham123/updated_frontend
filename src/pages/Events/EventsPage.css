@@ -1,0 +1,333 @@
+/* ===================================================================
+   أنماط صفحة الفعاليات والأخبار (EventsPage) — معزولة تحت .events-page
+   منقولة حرفياً من events.module.css مع تسبيق كل محدِّد بالصنف الجذر.
+   ملاحظة: صنف الغلاف الأعلى (.container في المصدر) أصبح .events-page.
+   أنماط الترقيم (.pagination) لم تُنقل لأنها من مكوّن Pagination المشترك.
+   =================================================================== */
+
+.events-page {
+  padding-bottom: var(--spacing-4xl);
+}
+
+/* Hero Section (Matching Contact Us identity) */
+.events-page .hero {
+  padding: var(--spacing-3xl) 0;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--primary-50) 100%);
+  overflow: hidden;
+}
+
+.events-page .heroContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-3xl);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .events-page .heroContainer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.events-page .heroContent {
+  max-width: 600px;
+}
+
+@media (max-width: 1023px) {
+  .events-page .heroContent {
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .events-page .subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .events-page .heroContainer {
+    gap: var(--spacing-xl);
+  }
+}
+
+.events-page .badge {
+  display: inline-block;
+  background-color: var(--accent-50);
+  color: var(--accent-700);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: var(--text-body2);
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  border: 1px solid rgba(198, 156, 56, 0.3);
+}
+
+.events-page .title {
+  margin-bottom: var(--spacing-lg);
+  color: var(--secondary-900);
+  font-size: var(--text-h1);
+  line-height: 1.3;
+}
+
+.events-page .highlight {
+  color: var(--primary-500);
+}
+
+.events-page .subtitle {
+  font-size: var(--text-body1);
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-2xl);
+  line-height: 1.8;
+}
+
+.events-page .heroVisual {
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.events-page .heroImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-xl);
+}
+
+.events-page .heroImageContainer {
+  position: relative;
+  z-index: 2;
+  border: 10px solid #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  width: 100%;
+  height: 400px;
+  /* specific height for event hero image */
+}
+
+.events-page .heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.events-page .decorativeShape1 {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  width: 120px;
+  height: 120px;
+  border: 4px dashed var(--accent-300);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.events-page .decorativeShape3 {
+  position: absolute;
+  top: 50%;
+  right: -20px;
+  width: 60px;
+  height: 60px;
+  background-color: var(--primary-100);
+  border-radius: 50%;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+/* Main Content & Sidebar */
+.events-page .mainContent {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--spacing-2xl);
+  padding: var(--spacing-2xl) 0;
+}
+
+@media (max-width: 992px) {
+  .events-page .mainContent {
+    grid-template-columns: 1fr;
+  }
+}
+
+.events-page .sidebar {
+  background-color: var(--surface);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--neutral-300);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.events-page .filterGroup {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--neutral-300);
+}
+
+.events-page .filterGroup:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.events-page .filterGroup h3 {
+  font-size: 16px;
+  color: var(--secondary-700);
+  margin-bottom: var(--spacing-md);
+}
+
+.events-page .filterLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--neutral-500);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.events-page .filterLabel:hover {
+  color: var(--primary-600);
+}
+
+/* Events Grid */
+.events-page .eventsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-xl);
+  padding: 0 30px 0 60px;
+
+}
+
+@media (max-width: 768px) {
+  .events-page .eventsGrid {
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+    margin: 0 auto;
+  }
+}
+
+.events-page .eventCard {
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--neutral-200);
+  overflow: hidden;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+
+}
+
+.events-page .eventCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.events-page .cardCover {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+}
+
+.events-page .coverImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.events-page .categoryBadge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background-color: var(--primary-500);
+  color: white;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+
+.events-page .statusBadge {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--secondary-900);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+  z-index: 2;
+}
+
+.events-page .cardContent {
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.events-page .eventTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.4;
+}
+
+.events-page .eventDescription {
+  font-size: 14px;
+  color: var(--neutral-600);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-md);
+  flex-grow: 1;
+}
+
+.events-page .metaInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.events-page .metaItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--neutral-500);
+  font-weight: 500;
+}
+
+.events-page .metaIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--primary-500);
+}
+
+.events-page .cardFooter {
+  display: flex;
+  margin-top: auto;
+}
+
+.events-page .detailsBtn {
+  width: 100%;
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 16px;
+}

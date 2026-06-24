@@ -1,0 +1,26 @@
+/* ===================================================================
+   أنماط تخطيط صفحات المصادقة (AuthLayout)
+   الصنف الجذر: .auth-layout
+   حاوية بكامل ارتفاع الشاشة بخلفية السطح، ومغلّف يتمركز عمودياً وأفقياً
+   حول نموذج المصادقة. الأنماط منقولة حرفياً من authLayout.module.css.
+   =================================================================== */
+
+.auth-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--surface);
+}
+
+.auth-layout .authFormWrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-3xl);
+}
+
+@media (max-width: 480px) {
+  .auth-layout .authFormWrapper {
+    padding: 28px;
+  }
+}

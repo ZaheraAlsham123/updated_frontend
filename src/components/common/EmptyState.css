@@ -1,0 +1,225 @@
+/* =====================================================================
+   أنماط مكوّن الحالة الفارغة (EmptyState) — معزولة تحت .empty-state
+   تستهلك متغيّرات الهوية البصرية من tokens.css (الأخضر الزمردي + الذهبي
+   + الأزرق الداكن). أسماء الـ keyframes مبدوءة بـ es- لتفادي أي تضارب عام.
+   ===================================================================== */
+
+.es-container {
+  padding-top: var(--spacing-3xl);
+  padding-bottom: var(--spacing-3xl);
+}
+
+.empty-state {
+  position: relative;
+  overflow: hidden;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--neutral-100);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-3xl) var(--spacing-2xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: es-fade-in-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* حلقات زخرفية خفيفة في الخلفية */
+.es-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.es-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(0, 156, 117, 0.12);
+}
+
+.es-ring-1 {
+  width: 220px;
+  height: 220px;
+  top: -90px;
+  inset-inline-start: -70px;
+}
+
+.es-ring-2 {
+  width: 160px;
+  height: 160px;
+  bottom: -70px;
+  inset-inline-end: -50px;
+  border-color: rgba(198, 156, 56, 0.16);
+}
+
+/* غلاف الأيقونة المتحرّك */
+.es-icon-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 104px;
+  height: 104px;
+  margin-bottom: var(--spacing-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.es-icon-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 156, 117, 0.18) 0%, transparent 70%);
+  animation: es-pulse 2.6s ease-in-out infinite;
+}
+
+.es-icon {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--primary-50);
+  color: var(--primary-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px var(--neutral-100);
+  border: 5px solid var(--surface);
+  animation: es-float 4.5s ease-in-out infinite;
+}
+
+.es-icon svg {
+  width: 48px;
+  height: 48px;
+}
+
+.es-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  background-color: var(--accent-50);
+  color: var(--accent-700);
+  border: 1px solid rgba(198, 156, 56, 0.3);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: var(--text-body1);
+  font-weight: 700;
+  margin-bottom: var(--spacing-md);
+}
+
+.es-title {
+  position: relative;
+  z-index: 1;
+  color: var(--secondary-900);
+  font-size: var(--text-h3);
+  font-weight: 800;
+  margin-bottom: var(--spacing-md);
+}
+
+.es-description {
+  position: relative;
+  z-index: 1;
+  color: var(--neutral-600);
+  font-size: var(--text-body1);
+  line-height: 1.9;
+  max-width: 480px;
+  margin: 0 auto var(--spacing-2xl);
+}
+
+.es-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  justify-content: center;
+}
+
+.es-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.es-btn.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 156, 117, 0.28);
+}
+
+.es-btn.btn-secondary:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .empty-state {
+    padding: var(--spacing-2xl) var(--spacing-lg);
+  }
+
+  .es-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .es-btn {
+    width: 100%;
+  }
+}
+
+/* الحركات */
+@keyframes es-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes es-float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes es-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 0.3;
+  }
+
+  100% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+}
+
+/* احترام تفضيل تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+
+  .empty-state,
+  .es-icon,
+  .es-icon-pulse {
+    animation: none;
+  }
+}

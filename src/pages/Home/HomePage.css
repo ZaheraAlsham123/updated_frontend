@@ -1,0 +1,1580 @@
+/* ===================================================================
+   أنماط الصفحة الرئيسية (HomePage)
+   كل المحدِّدات معزولة تحت الصنف الجذر .home-page لمنع التضارب العام مع
+   بقية الصفحات. أسماء الحركات (keyframes) مُسبّقة بـ home- لنفس السبب.
+   القيم مطابقة تماماً للأصل للحفاظ على الهوية البصرية.
+   =================================================================== */
+
+/* قسم الـ Hero */
+.home-page .hero {
+  padding: var(--spacing-3xl) 0;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--primary-50) 100%);
+  overflow: hidden;
+}
+
+.home-page .heroContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-2xl);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .home-page .heroContainer {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--spacing-xl);
+  }
+}
+
+@media (min-width: 1280px) {
+  .home-page .heroContainer {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--spacing-2xl);
+  }
+}
+
+.home-page .heroContent {
+  max-width: 600px;
+}
+
+.home-page .badge {
+  display: inline-block;
+  background-color: var(--accent-50);
+  color: var(--accent-700);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: var(--text-body2);
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  border: 1px solid rgba(198, 156, 56, 0.3);
+  /* Accent 500 مع شفافية */
+}
+
+.home-page .title {
+  font-size: clamp(28px, 4.5vw, 36px);
+  line-height: 1.35;
+  margin-bottom: var(--spacing-lg);
+  color: var(--secondary-900);
+}
+
+@media (min-width: 1024px) {
+  .home-page .title {
+    font-size: clamp(32px, 3.5vw, 38px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .home-page .title {
+    font-size: 44px;
+  }
+}
+
+.home-page .highlight {
+  color: var(--primary-500);
+}
+
+.home-page .subtitle {
+  font-size: var(--text-body1);
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-2xl);
+  line-height: 1.8;
+}
+
+.home-page .heroActions {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.home-page .heroVisual {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.home-page .certificateWrapper {
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.home-page .certificateMockup {
+  width: 100%;
+  aspect-ratio: 1.35;
+  background-color: #fff;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-page .certBorder {
+  border: 4px solid var(--secondary-500);
+  outline: 2px solid var(--accent-500);
+  outline-offset: -8px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background-color: #fff;
+  background-image: repeating-linear-gradient(45deg, rgba(198, 156, 56, 0.03) 0, rgba(198, 156, 56, 0.03) 2px, transparent 2px, transparent 10px);
+}
+
+.home-page .certHeader {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.home-page .certLogo {
+  height: 45px;
+  object-fit: contain;
+}
+
+.home-page .certBody {
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-page .certTitle {
+  font-size: 20px;
+  color: var(--secondary-700);
+  font-weight: 700;
+  margin-bottom: var(--spacing-xs);
+}
+
+.home-page .certLine {
+  width: 70%;
+  height: 2px;
+  background-color: var(--accent-500);
+  margin: var(--spacing-sm) 0;
+}
+
+.home-page .certText {
+  font-size: 13px;
+  color: var(--secondary-900);
+  max-width: 100%;
+  line-height: 1.5;
+}
+
+.home-page .certLineShort {
+  width: 40%;
+  height: 1px;
+  background-color: var(--neutral-300);
+  margin-top: var(--spacing-lg);
+}
+
+.home-page .certFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: auto;
+}
+
+.home-page .certSeal {
+  width: 60px;
+  height: 60px;
+  background-color: var(--accent-500);
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  order: 2;
+  /* النقل إلى اليسار/البداية في RTL */
+}
+
+.home-page .certSeal::before,
+.home-page .certSeal::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  width: 15px;
+  height: 25px;
+  background-color: var(--secondary-700);
+  z-index: -1;
+}
+
+.home-page .certSeal::before {
+  left: 10px;
+  transform: rotate(15deg);
+}
+
+.home-page .certSeal::after {
+  right: 10px;
+  transform: rotate(-15deg);
+}
+
+.home-page .sealInner {
+  width: 44px;
+  height: 44px;
+  border: 2px dashed #fff;
+  border-radius: 50%;
+}
+
+.home-page .certSignature {
+  text-align: center;
+  order: 1;
+  margin-bottom: 16px;
+
+  /* النقل إلى اليمين/النهاية في RTL */
+}
+
+.home-page .sigLine {
+  width: 80px;
+  height: 1px;
+  background-color: var(--secondary-900);
+  margin-bottom: 8px;
+
+}
+
+.home-page .certSignature div {
+  font-size: 12px;
+  color: var(--neutral-500);
+  font-weight: 600;
+}
+
+.home-page .floatingCard {
+  position: absolute;
+  background-color: var(--surface);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  z-index: 10;
+  white-space: nowrap;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.home-page .floatingCardTopLeft {
+  top: -20px;
+  left: -50px;
+  animation: home-float 6s ease-in-out infinite reverse;
+}
+
+.home-page .floatingCardBottomRight {
+  bottom: -24px;
+  right: -20px;
+  animation: home-float 6s ease-in-out infinite;
+}
+
+@media (max-width: 1200px) {
+  .home-page .floatingCard {
+    padding: var(--spacing-xs) var(--spacing-md);
+    gap: var(--spacing-xs);
+
+  }
+
+  .home-page .floatingCardTopLeft {
+    left: -20px;
+    top: -10px;
+  }
+
+  .home-page .floatingCardBottomRight {
+    right: -10px;
+    bottom: -24px;
+  }
+
+  .home-page .floatingCard h4 {
+    font-size: 12px;
+  }
+
+  .home-page .iconOutline {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+
+@keyframes home-float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.home-page .cardIcon {
+  font-size: 32px;
+}
+
+/* قسم المميزات */
+.home-page .featuresSection {
+  padding: var(--spacing-3xl) 0;
+  background-color: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+
+/* زخرفة نقشة الخلفية */
+.home-page .featuresSection::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background-image: radial-gradient(var(--primary-100) 2px, transparent 2px);
+  background-size: 20px 20px;
+  opacity: 0.5;
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.home-page .featuresContainer {
+  position: relative;
+  z-index: 1;
+}
+
+.home-page .featuresHeader {
+  text-align: center;
+  margin-bottom: var(--spacing-3xl);
+}
+
+.home-page .featuresSubtitle {
+  display: block;
+  font-size: var(--text-body2);
+  color: var(--neutral-500);
+  margin-bottom: var(--spacing-sm);
+  font-weight: 600;
+}
+
+.home-page .featuresTitle {
+  font-size: var(--text-h2);
+  color: var(--secondary-900);
+  position: relative;
+  display: inline-block;
+}
+
+
+.home-page .featuresGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-2xl);
+}
+
+@media (min-width: 768px) {
+  .home-page .featuresGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-page .featuresGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.home-page .featureCard {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home-page .featureIcon {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  transition: transform var(--transition-normal);
+}
+
+.home-page .featureCard:hover .featureIcon {
+  transform: translateY(-5px);
+}
+
+.home-page .featureIcon svg {
+  width: 40px;
+  height: 40px;
+}
+
+.home-page .iconOrange {
+  background-color: #FEF3C7;
+  color: #D97706;
+}
+
+.home-page .iconGreen {
+  background-color: var(--primary-50);
+  color: var(--primary-500);
+}
+
+.home-page .iconRed {
+  background-color: #FEE2E2;
+  color: #EF4444;
+}
+
+.home-page .iconPurple {
+  background-color: #F3E8FF;
+  color: #9333EA;
+}
+
+.home-page .featureCard h3 {
+  font-size: var(--text-h3);
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-md);
+}
+
+.home-page .featureCard p {
+  color: var(--neutral-500);
+  font-size: var(--text-body2);
+  line-height: 1.6;
+}
+
+/* أدوات أيقونات SVG */
+.home-page .iconOutline {
+  width: 32px;
+  height: 32px;
+  color: var(--primary-500);
+}
+
+.home-page .iconSmall {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+.home-page .iconCheck {
+  width: 20px;
+  height: 20px;
+  color: var(--success);
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+/* قسم الدورات */
+.home-page .coursesSection {
+  padding: var(--spacing-3xl) 0;
+  background-color: var(--surface);
+}
+
+.home-page .sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: var(--spacing-md);
+}
+
+.home-page .sectionTitle {
+  margin-bottom: var(--spacing-xs);
+  margin-top: var(--spacing-xs);
+}
+
+.home-page .sectionSubtitle {
+  color: var(--neutral-500);
+}
+
+.home-page .linkText {
+  color: var(--primary-500);
+  font-size: 16px;
+  font-weight: 600;
+  transition: color var(--transition-fast);
+
+}
+
+.home-page .linkText:hover {
+  color: var(--primary-700);
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .home-page .sectionHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-page .sectionHeader>div {
+    order: 2;
+  }
+
+  .home-page .sectionHeader .linkText {
+    order: 1;
+    align-self: flex-end;
+    /* ينقل النص لليسار لأن الاتجاه RTL */
+    margin-bottom: var(--spacing-md);
+  }
+}
+
+.home-page .coursesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+}
+
+@media (min-width: 768px) {
+  .home-page .coursesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (min-width: 1024px) {
+  .home-page .coursesGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.home-page .courseCard {
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--neutral-100);
+  overflow: hidden;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.home-page .courseCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.home-page .courseCover {
+  height: 230px;
+  background: linear-gradient(135deg, var(--primary-600, #047857) 0%, var(--primary-400, #34d399) 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  padding: var(--spacing-lg);
+}
+
+.home-page .courseCoverInPerson {
+  height: 230px;
+  background: #FEF3C7;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  color: var(--secondary-900);
+  padding: var(--spacing-lg);
+
+}
+
+.home-page .coverPattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.home-page .coverCircle {
+  position: absolute;
+  right: -20px;
+  top: -40px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: #fff;
+  opacity: 0.1;
+}
+
+.home-page .coverCircle2 {
+  position: absolute;
+  left: -40px;
+  bottom: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background-color: #fff;
+  opacity: 0.05;
+}
+
+.home-page .coverInstructor {
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  width: 40%;
+  max-width: 150px;
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+}
+
+.home-page .coverInstructor img {
+  width: 100%;
+  height: 95%;
+  object-fit: cover;
+  object-position: top;
+  filter: drop-shadow(4px 4px 10px rgba(0, 0, 0, 0.2));
+}
+
+.home-page .coverContent {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  /* flex-start في RTL يعني المحاذاة لليمين الفيزيائي */
+  text-align: right;
+}
+
+.home-page .coverLogo {
+  height: 60px;
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  opacity: 1;
+  object-fit: contain;
+}
+
+.home-page .coverTitle {
+  font-size: 18px;
+  font-weight: 800;
+  margin-top: 40px;
+  margin-bottom: var(--spacing-xs);
+  line-height: 1.4;
+  max-width: 60%;
+}
+
+.home-page .coverSubtitle {
+  font-size: 11px;
+  opacity: 0.85;
+  max-width: 55%;
+  line-height: 1.4;
+}
+
+.home-page .coverBadge {
+  position: absolute;
+  top: 160px;
+  background-color: #fffcf0dc;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--secondary-900);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
+
+.home-page .coverBadgeOnline {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(4px);
+}
+
+.home-page .coverBadgeDot {
+  width: 6px;
+  height: 6px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  display: inline-block;
+  animation: home-pulse 2s infinite;
+}
+
+@keyframes home-pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.home-page .courseContent {
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.home-page .courseType {
+  display: inline-block;
+  color: white;
+  background-color: #059669;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: var(--spacing-md);
+  align-self: flex-start;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
+}
+
+.home-page .courseTypeInPerson {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--secondary-900);
+  background-color: #FEF3C7;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--spacing-md);
+  align-self: flex-start;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
+}
+
+.home-page .courseTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--secondary-700);
+  line-height: 1.4;
+  min-height: 46px;
+}
+
+.home-page .courseTrainer {
+  font-size: 16px;
+  color: var(--secondary-900);
+  font-weight: 600;
+  margin-top: auto;
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px dashed var(--neutral-300);
+  text-align: right;
+  min-height: 48px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.home-page .courseDescription {
+  font-size: 14px;
+  color: var(--neutral-500);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-md);
+}
+
+.home-page .courseMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  font-size: var(--text-body2);
+  color: var(--neutral-500);
+  margin-bottom: var(--spacing-md);
+}
+
+.home-page .courseMeta svg {
+  color: var(--primary-500);
+}
+
+.home-page .courseFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--neutral-300);
+  padding-top: var(--spacing-md);
+}
+
+
+
+.home-page .priceContainer {
+  display: flex;
+  flex-direction: column;
+  min-height: 52px;
+  justify-content: flex-end;
+}
+
+.home-page .courseOriginalPrice {
+  font-size: 14px;
+  color: var(--neutral-500);
+  text-decoration: line-through;
+  text-align: right;
+}
+
+.home-page .coursePrice {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary-600);
+  text-align: right;
+}
+
+.home-page .btn-outline-green {
+  display: inline-block;
+  padding: 6px 20px;
+  border: 1px solid var(--primary-500);
+  color: var(--primary-600);
+  background-color: transparent;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.home-page .btn-outline-green:hover {
+  background-color: var(--primary-50);
+}
+
+/* قسم لماذا أكاديمية المسار */
+.home-page .whySection {
+  padding: var(--spacing-3xl) 0;
+  background-color: var(--background);
+}
+
+.home-page .whyContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-3xl);
+  align-items: center;
+  position: relative;
+  background-color: transparent;
+}
+
+@media (min-width: 1024px) {
+  .home-page .whyContainer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.home-page .whyContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl);
+}
+
+.home-page .whySubtitle {
+  font-size: var(--text-h4);
+  /* تكبير مستوى واحد */
+  color: var(--neutral-500);
+  /* لون رمادي */
+  font-weight: 700;
+}
+
+.home-page .whyTitle {
+  font-size: var(--text-h2);
+  color: #000000;
+  /* لون أسود */
+  line-height: 1.4;
+}
+
+.home-page .highlightGreen {
+  color: var(--primary-500);
+  /* اللون الأخضر من الهوية البصرية */
+}
+
+.home-page .whyDescription {
+  font-size: var(--text-body1);
+  color: var(--neutral-600);
+  line-height: 1.8;
+  margin-bottom: var(--spacing-md);
+}
+
+.home-page .whyList {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.home-page .whyList li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  font-weight: 500;
+  color: var(--secondary-900);
+}
+
+.home-page .iconCheckOrange {
+  width: 24px;
+  height: 24px;
+  color: #f59e0b;
+  /* علامة صح صفراء/برتقالية */
+  flex-shrink: 0;
+}
+
+.home-page .whyVisual {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.home-page .whyVisualBg {
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  width: 80%;
+  height: 80%;
+  background-color: #fef3c7;
+  /* خلفية دافئة فاتحة */
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  z-index: 1;
+}
+
+.home-page .dotsTop {
+  position: absolute;
+  top: 0;
+  right: 20%;
+  width: 80px;
+  height: 80px;
+  background-image: radial-gradient(#10b981 2px, transparent 2px);
+  background-size: 16px 16px;
+  z-index: 2;
+}
+
+.home-page .dotsBottom {
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  width: 80px;
+  height: 120px;
+  background-image: radial-gradient(#ec4899 2px, transparent 2px);
+  background-size: 16px 16px;
+  z-index: 2;
+}
+
+.home-page .imageMain {
+  position: relative;
+  z-index: 3;
+  width: 75%;
+  height: 85%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 8px solid var(--surface);
+}
+
+.home-page .imageMain img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-page .imageOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  width: 45%;
+  height: 45%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  border: 6px solid var(--surface);
+}
+
+.home-page .imageOverlay img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* قسم الأسئلة الشائعة */
+.home-page .faqSection {
+  padding: var(--spacing-3xl) 0;
+  background-color: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-page .faqContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-3xl);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .home-page .faqContainer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.home-page .faqContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-page .faqSubtitle {
+  font-size: var(--text-h4);
+  /* تكبير مستوى واحد */
+  color: var(--neutral-500);
+  /* لون رمادي */
+  font-weight: 700;
+  line-height: 1.5;
+  ;
+}
+
+.home-page .faqTitle {
+  font-size: var(--text-h2);
+  color: #000000;
+  /* لون أسود */
+  line-height: 1.5;
+  margin-bottom: var(--spacing-lg);
+}
+
+.home-page .faqList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.home-page .faqItem {
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.home-page .faqItem[open] .faqQuestion {
+  background-color: var(--primary-500);
+  color: white;
+}
+
+.home-page .faqItem[open] .faqQuestion::after {
+  content: '−';
+  color: white;
+}
+
+.home-page .faqQuestion {
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-weight: 700;
+  font-size: var(--text-body1);
+  color: var(--secondary-900);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all var(--transition-fast);
+}
+
+.home-page .faqQuestion::-webkit-details-marker {
+  display: none;
+}
+
+.home-page .faqQuestion::after {
+  content: '+';
+  font-size: 20px;
+  color: var(--primary-500);
+  transition: all var(--transition-fast);
+}
+
+.home-page .faqAnswer {
+  padding: var(--spacing-md) var(--spacing-lg);
+  color: var(--neutral-500);
+  font-size: var(--text-body2);
+  line-height: 1.8;
+  border-top: 1px solid var(--neutral-200);
+  background-color: var(--background);
+}
+
+.home-page .accordionItem {
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.home-page .accordionItem:last-child {
+  border-bottom: none;
+}
+
+/* --- أنماط قسم الأماكن --- */
+/* قسم الأماكن: نُقلت أنماطه من style مضمّن إلى صنف ليُدار ضمن توحيد المسافات */
+.home-page .locationsSection {
+  padding: var(--spacing-3xl) 0;
+  background-color: var(--background);
+}
+
+.home-page .locationsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-3xl);
+}
+
+@media (min-width: 768px) {
+  .home-page .locationsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-page .locationsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.home-page .cityCard {
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--neutral-200);
+  overflow: hidden;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.home-page .cityCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.home-page .cityCover {
+  height: 240px;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-page .cityImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.home-page .cityCard:hover .cityImage {
+  transform: scale(1.05);
+}
+
+.home-page .cityOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-md);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.home-page .cityTitle {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+}
+
+.home-page .cityContent {
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.home-page .cityDesc {
+  font-size: 14px;
+  color: var(--neutral-600);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-lg);
+  flex: 1;
+}
+
+.home-page .cityFooter {
+  border-top: 1px solid var(--neutral-200);
+  padding-top: var(--spacing-md);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.home-page .faqVisual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-xl);
+}
+
+.home-page .faqVisualBg {
+  position: absolute;
+  width: 100%;
+  padding-bottom: 100%;
+  border-radius: 50%;
+  background-color: var(--background);
+  z-index: 1;
+}
+
+.home-page .faqImage {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 400px;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-2xl);
+  object-fit: cover;
+  object-position: 85% 10%;
+}
+
+/* قسم آراء المشاركين */
+.home-page .reviewsSection {
+  padding: var(--spacing-3xl) 0;
+  background-color: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-page .reviewsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+}
+
+.home-page .reviewsHeader {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.home-page .reviewsSubtitle {
+  font-size: var(--text-h4);
+  color: var(--neutral-500);
+  font-weight: 700;
+}
+
+.home-page .reviewsTitle {
+  font-size: var(--text-h2);
+  color: var(--secondary-900);
+  line-height: 1.4;
+  margin-bottom: var(--spacing-sm);
+}
+
+.home-page .reviewsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+  margin-top: var(--spacing-lg);
+}
+
+@media (min-width: 768px) {
+  .home-page .reviewsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-page .reviewsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.home-page .reviewCard {
+  background-color: var(--surface);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  position: relative;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+  z-index: 2;
+  overflow: hidden;
+}
+
+.home-page .reviewCard:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-200);
+}
+
+.home-page .reviewCard::before {
+  content: '“';
+  position: absolute;
+  top: -20px;
+  left: 20px;
+  font-size: 150px;
+  color: var(--primary-50);
+  opacity: 0.5;
+  font-family: serif;
+  line-height: 1;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.home-page .cardRating {
+  display: flex;
+  gap: 4px;
+  color: var(--accent-500);
+  z-index: 2;
+}
+
+.home-page .starIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.home-page .cardText {
+  font-size: var(--text-body1);
+  color: var(--secondary-700);
+  line-height: 1.8;
+  flex-grow: 1;
+  z-index: 2;
+  font-style: italic;
+}
+
+.home-page .cardUser {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  border-top: 1px solid var(--neutral-300);
+  padding-top: var(--spacing-md);
+  z-index: 2;
+}
+
+.home-page .userAvatar {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--primary-100);
+  object-fit: cover;
+}
+
+.home-page .userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.home-page .userName {
+  font-weight: 700;
+  color: var(--secondary-900);
+  font-size: var(--text-body1);
+}
+
+.home-page .userTitle {
+  font-size: 13px;
+  color: var(--neutral-500);
+}
+
+.home-page .courseBadge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.home-page .badgeOnline {
+  background-color: var(--primary-50);
+  color: var(--primary-700);
+  border: 1px solid var(--primary-100);
+}
+
+.home-page .badgeInPerson {
+  background-color: var(--accent-50);
+  color: var(--accent-700);
+  border: 1px solid rgba(198, 156, 56, 0.2);
+}
+
+/* قسم كلمة الرئيس التنفيذي */
+.home-page .chairmanSection {
+  padding: var(--spacing-3xl) 0;
+  background-color: var(--background);
+}
+
+.home-page .chairmanTitle {
+  font-size: var(--text-h2);
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-2xl);
+  text-align: center;
+}
+
+.home-page .chairmanSubtitle {
+  font-size: var(--text-h4);
+  margin-top: var(--spacing-xl);
+  /* تكبير مستوى واحد */
+  color: var(--neutral-500);
+  /* لون رمادي */
+  font-weight: 700;
+}
+
+.home-page .chairmanBlock {
+  background-color: var(--primary-50);
+  padding: var(--spacing-2xl);
+  border-radius: var(--radius-xl);
+  border-right: 4px solid var(--primary-500);
+  box-shadow: var(--shadow-md);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.home-page .quoteIcon {
+  color: var(--secondary-700);
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--spacing-md);
+}
+
+.home-page .chairmanText {
+  font-size: 18px;
+  line-height: 1.9;
+  color: var(--secondary-800);
+  margin-bottom: var(--spacing-lg);
+  font-style: italic;
+}
+
+.home-page .chairmanName {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--primary-700);
+}
+
+.home-page .chairmanGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-2xl);
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .home-page .chairmanGrid {
+    grid-template-columns: 1.1fr 0.9fr;
+
+  }
+}
+
+@media (max-width: 480px) {
+  .home-page .chairmanText {
+    font-size: 16px;
+    line-height: 1.7;
+
+
+  }
+
+}
+
+.home-page .chairmanImageWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  margin-top: 60px;
+}
+
+.home-page .chairmanImageWrapper::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  right: -15px;
+  bottom: -15px;
+  left: 15px;
+  background: linear-gradient(135deg, var(--primary-100) 0%, var(--primary-100) 50%);
+  border-radius: 16px;
+  z-index: 0;
+}
+
+.home-page .chairmanImage {
+  position: relative;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: var(--shadow-xl);
+  z-index: 1;
+  display: block;
+  object-fit: cover;
+}
+
+/* ===================================================================
+   توحيد المسافات الرأسية بين أقسام الصفحة الرئيسية (تابلت + هاتف)
+   -------------------------------------------------------------------
+   نضمن أن كل قسم رئيسي يملك نفس البادينغ الرأسي على الشاشات الصغيرة،
+   ونزيل الهوامش المزدوجة (هامش شبكة الأماكن + بادينغ القسم) وننسّق
+   هوامش الترويسات؛ ليصبح الإيقاع البصري بين الأقسام موحّداً واحترافياً.
+   =================================================================== */
+
+/* تابلت (769px – 1024px): إيقاع رأسي موحّد ومتوازن */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .home-page .hero,
+  .home-page .featuresSection,
+  .home-page .locationsSection,
+  .home-page .coursesSection,
+  .home-page .whySection,
+  .home-page .reviewsSection,
+  .home-page .chairmanSection,
+  .home-page .faqSection {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+
+/* هاتف (≤768px): إيقاع رأسي موحّد ومضغوط */
+@media (max-width: 768px) {
+
+  .home-page .hero,
+  .home-page .featuresSection,
+  .home-page .locationsSection,
+  .home-page .coursesSection,
+  .home-page .whySection,
+  .home-page .reviewsSection,
+  .home-page .chairmanSection,
+  .home-page .faqSection {
+    padding-top: var(--spacing-3xl);
+    padding-bottom: var(--spacing-3xl);
+  }
+}
+
+/* إزالة الهوامش المزدوجة وتوحيد هوامش الترويسات على التابلت والهاتف */
+@media (max-width: 1024px) {
+
+  /* هامش شبكة الأماكن السفلي يتضاعف مع بادينغ القسم -> نُلغيه لتوحيد الفجوة */
+  .home-page .locationsGrid {
+    margin-bottom: 0;
+  }
+
+  /* توحيد هامش ترويسة المميزات مع بقية ترويسات الأقسام */
+  .home-page .featuresHeader {
+    margin-bottom: var(--spacing-2xl);
+  }
+}

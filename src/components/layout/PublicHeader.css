@@ -1,0 +1,705 @@
+/* ===================================================================
+   أنماط رأس الموقع العام (PublicHeader)
+   كل الأصناف معزولة تحت الصنف الجذر .public-header لمنع التضارب العام.
+   =================================================================== */
+
+.public-header {
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 100px;
+  display: flex;
+  align-items: center;
+}
+
+.public-header .headerContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: var(--spacing-3xl);
+
+}
+
+@media (min-width: 1024px) {
+  .public-header .headerContainer {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 15px;
+  }
+}
+
+.public-header .logo {
+  /* أنماط الشعار الافتراضية */
+}
+
+@media (min-width: 1024px) {
+  .public-header .logo {
+    display: flex;
+    justify-content: flex-start;
+  }
+}
+
+.public-header .logoImage {
+  object-fit: contain;
+  height: 80px;
+  width: auto;
+  transition: height var(--transition-normal);
+}
+
+@media (min-width: 1024px) {
+  .public-header .logoImage {
+    height: 80px;
+  }
+}
+
+.public-header .nav {
+  display: none;
+}
+
+.public-header .actions {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .public-header .nav {
+    display: flex;
+    justify-content: center;
+  }
+
+  .public-header .actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-left: 40px;
+    gap: var(--spacing-lg);
+  }
+
+  .public-header .menuButton {
+    display: none !important;
+  }
+}
+
+.public-header .headerDivider {
+  width: 1.5px;
+  height: 24px;
+  background-color: var(--neutral-300);
+  margin: 0 var(--spacing-xs);
+}
+
+.public-header .iconButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--secondary-700);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color var(--transition-fast);
+}
+
+.public-header .iconButton:hover {
+  color: var(--primary-500);
+}
+
+.public-header .iconButton svg {
+  width: 22px;
+  height: 22px;
+}
+
+.public-header .iconButton span {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+}
+
+.public-header .navLink {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secondary-700);
+  transition: color var(--transition-fast);
+  white-space: nowrap;
+}
+
+@media (min-width: 1280px) {
+  .public-header .navLink {
+    font-size: 14px;
+
+  }
+
+}
+
+.public-header .navLink:hover {
+  color: var(--primary-500);
+}
+
+.public-header .navLink.active {
+  color: var(--primary-500) !important;
+  text-decoration: underline;
+  text-underline-offset: 10px;
+  text-decoration-thickness: 2px;
+}
+
+.public-header .navList {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 1024px) {
+  .public-header .navList {
+    gap: var(--spacing-md);
+
+  }
+}
+
+@media (min-width: 1280px) {
+  .public-header .navList {
+    gap: var(--spacing-xl);
+
+  }
+}
+
+/* تهيئة الـ flex الأساسية لـ .actions موجودة داخل media query، لكن نُبقي الـ gap والمحاذاة */
+.public-header .actions {
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.public-header .actions .btn-primary,
+.public-header .actions .btn-secondary {
+  padding: 6px 12px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+@media (min-width: 1024px) {
+
+  .public-header .actions .btn-primary,
+  .public-header .actions .btn-secondary {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+}
+
+@media (min-width: 1280px) {
+  .public-header .actions {
+    gap: var(--spacing-lg);
+  }
+
+  .public-header .actions .btn-primary,
+  .public-header .actions .btn-secondary {
+    padding: 8px 16px;
+  }
+}
+
+
+
+/* أنماط القائمة المنسدلة */
+.public-header .dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.public-header .dropdownTrigger {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 10px 0;
+}
+
+.public-header .dropdownIcon {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+  color: var(--neutral-500);
+}
+
+.public-header .dropdown:hover .dropdownIcon {
+  transform: rotate(180deg);
+  color: var(--primary-500);
+}
+
+.public-header .dropdownMenu {
+  position: absolute;
+  top: 50px;
+  right: 50%;
+  transform: translateX(50%) translateY(10px);
+  background-color: var(--surface);
+  border: 1px solid var(--neutral-100);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-lg);
+  min-width: 220px;
+  padding: var(--spacing-sm);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 200;
+}
+
+/* عنصر زائف يردم الفجوة بين المُشغّل والقائمة */
+.public-header .dropdownMenu::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: transparent;
+}
+
+.public-header .dropdown:hover .dropdownMenu,
+.public-header .dropdownMenu:hover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(50%) translateY(0);
+}
+
+.public-header .dropdownItem {
+  display: block;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.public-header .dropdownItem:hover,
+.public-header .activeDropdownItem {
+  background-color: var(--primary-50);
+}
+
+.public-header .dropdownItemTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secondary-800);
+  transition: color 0.2s ease;
+}
+
+.public-header .dropdownItem:hover .dropdownItemTitle {
+  color: var(--primary-600);
+}
+
+/* زر القائمة للأجهزة المحمولة */
+.public-header .menuButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--secondary-700);
+  padding: var(--spacing-sm);
+  margin-right: -var(--spacing-sm);
+}
+
+.public-header .menuIcon {
+  width: 28px;
+  height: 28px;
+}
+
+/* طبقة التعتيم خلف القائمة الجانبية */
+.public-header .overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  animation: ph-fadeIn 0.3s ease forwards;
+}
+
+@keyframes ph-fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===================================================================
+   القائمة الجانبية المنزلقة (Drawer) — تصميم احترافي
+   للهاتف واللوحي. هيكل من ثلاث مناطق: رأس ثابت + تنقّل قابل للتمرير
+   + تذييل ثابت (مبدّل اللغة + الحساب). تنزلق من اليمين (RTL).
+   =================================================================== */
+.public-header .sideMenu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  /* عرض ثابت مريح على اللوحي، ونسبي على الهاتف */
+  width: min(88vw, 384px);
+  height: 100dvh;
+  background-color: var(--surface);
+  box-shadow: -12px 0 40px rgba(13, 27, 46, 0.18);
+  z-index: 1000;
+  /* مخفية افتراضيًا عبر الإزاحة لتبقى الحركة سلسة (transform) */
+  transform: translateX(105%);
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.42s;
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.public-header .sideMenuOpen {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* رأس القائمة (ثابت) */
+.public-header .sideMenuHeader {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border-bottom: 1px solid var(--neutral-100);
+
+}
+
+.public-header .sideMenuHeader .logoImage {
+  height: 52px;
+}
+
+.public-header .closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--surface);
+  border: 1px solid var(--neutral-100);
+  border-radius: var(--radius-full);
+  color: var(--secondary-700);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.public-header .closeButton:hover {
+  color: var(--surface);
+  background: var(--danger);
+  border-color: var(--danger);
+  transform: rotate(90deg);
+}
+
+.public-header .closeIcon {
+  width: 22px;
+  height: 22px;
+}
+
+/* جسم التنقّل القابل للتمرير */
+.public-header .sideNav {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--spacing-md) var(--spacing-md) var(--spacing-lg);
+  -webkit-overflow-scrolling: touch;
+}
+
+.public-header .sideNavList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* صفّ التنقّل الأساسي (رابط أو مُشغّل أكورديون) */
+.public-header .sideNavLink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secondary-700);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: start;
+  font-family: inherit;
+  position: relative;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.public-header .sideNavLink>span {
+  flex: 1 1 auto;
+}
+
+.public-header .sideNavIcon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--neutral-400);
+  transition: color var(--transition-fast);
+}
+
+.public-header .sideNavLink:hover {
+  background-color: var(--neutral-50);
+  color: var(--secondary-900);
+}
+
+.public-header .sideNavLink:hover .sideNavIcon {
+  color: var(--primary-500);
+}
+
+/* الحالة النشطة: خلفية خضراء فاتحة + شريط لوني على الحافّة الأمامية (يمين) */
+.public-header .sideNavLink.active {
+  background-color: var(--primary-50);
+  color: var(--primary-700);
+}
+
+.public-header .sideNavLink.active .sideNavIcon {
+  color: var(--primary-600);
+}
+
+.public-header .sideNavLink.active::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 56%;
+  background-color: var(--primary-500);
+  border-radius: var(--radius-full);
+}
+
+/* مُشغّل الأكورديون والشيفرون */
+.public-header .sideAccordionChevron {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--neutral-400);
+  transition: transform var(--transition-normal), color var(--transition-fast);
+}
+
+.public-header .sideAccordion.open .sideAccordionChevron {
+  transform: rotate(180deg);
+  color: var(--primary-500);
+}
+
+/* لوحة الأكورديون: حركة ارتفاع سلسة عبر grid-template-rows */
+.public-header .sideAccordionPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--transition-normal);
+}
+
+.public-header .sideAccordion.open .sideAccordionPanel {
+  grid-template-rows: 1fr;
+}
+
+.public-header .sideAccordionInner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.public-header .sideNavSubList {
+  list-style: none;
+  margin: 4px 0 6px;
+  /* المسافة البادئة من جهة اليمين لتُحاذي أيقونة العنوان (RTL) */
+  padding: 4px 22px 4px 0;
+  margin-right: 25px;
+  border-right: 2px solid var(--primary-100);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.public-header .subNavLink {
+  display: block;
+  position: relative;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--secondary-600);
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.public-header .subNavLink::before {
+  content: '';
+  position: absolute;
+  right: -23px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background-color: var(--neutral-200);
+  transition: background-color var(--transition-fast);
+}
+
+.public-header .subNavLink:hover {
+  background-color: var(--neutral-50);
+  color: var(--primary-600);
+}
+
+.public-header .subNavLink.active {
+  color: var(--primary-700);
+  font-weight: 700;
+  background-color: var(--primary-50);
+}
+
+.public-header .subNavLink:hover::before,
+.public-header .subNavLink.active::before {
+  background-color: var(--primary-500);
+}
+
+/* تذييل القائمة (ثابت): مبدّل اللغة + أزرار الحساب */
+.public-header .sideMenuFooter {
+  flex-shrink: 0;
+  padding: var(--spacing-md) var(--spacing-xl) var(--spacing-xl);
+  border-top: 1px solid var(--neutral-100);
+  background-color: var(--surface);
+}
+
+/* مبدّل اللغة */
+.public-header .sideLangSwitch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  margin-bottom: var(--spacing-md);
+  border: 1px solid var(--neutral-100);
+  border-radius: var(--radius-md);
+  background-color: var(--neutral-50);
+  color: var(--secondary-700);
+  transition: all var(--transition-fast);
+}
+
+.public-header .sideLangSwitch:hover {
+  border-color: var(--primary-200);
+  background-color: var(--primary-50);
+  color: var(--primary-700);
+}
+
+.public-header .sideLangSwitchMain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.public-header .sideLangSwitch:hover .sideNavIcon {
+  color: var(--primary-600);
+}
+
+.public-header .sideLangBadge {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--surface);
+  background-color: var(--secondary-500);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition-fast);
+}
+
+.public-header .sideLangSwitch:hover .sideLangBadge {
+  background-color: var(--primary-600);
+}
+
+/* أزرار الحساب */
+.public-header .sideActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.public-header .sideActions .btn-primary,
+.public-header .sideActions .btn-secondary {
+  width: 100%;
+  text-align: center;
+  padding: 12px var(--spacing-xl);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* دخول متدرّج لطيف لعناصر التنقّل عند فتح القائمة */
+.public-header .sideMenuOpen .sideNavItem {
+  animation: ph-itemIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.public-header .sideMenuOpen .sideNavItem:nth-child(1) {
+  animation-delay: 0.06s;
+}
+
+.public-header .sideMenuOpen .sideNavItem:nth-child(2) {
+  animation-delay: 0.10s;
+}
+
+.public-header .sideMenuOpen .sideNavItem:nth-child(3) {
+  animation-delay: 0.14s;
+}
+
+.public-header .sideMenuOpen .sideNavItem:nth-child(4) {
+  animation-delay: 0.18s;
+}
+
+.public-header .sideMenuOpen .sideNavItem:nth-child(5) {
+  animation-delay: 0.22s;
+}
+
+.public-header .sideMenuOpen .sideNavItem:nth-child(6) {
+  animation-delay: 0.26s;
+}
+
+.public-header .sideMenuOpen .sideNavItem:nth-child(7) {
+  animation-delay: 0.30s;
+}
+
+.public-header .sideMenuOpen .sideNavItem:nth-child(8) {
+  animation-delay: 0.34s;
+}
+
+@keyframes ph-itemIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* احترام تفضيل تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  .public-header .sideMenu {
+    transition: transform 0.01ms, visibility 0.01ms;
+  }
+
+  .public-header .sideMenuOpen .sideNavItem {
+    animation: none;
+  }
+
+  .public-header .sideAccordionPanel {
+    transition: none;
+  }
+}

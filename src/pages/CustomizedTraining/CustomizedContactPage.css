@@ -1,0 +1,359 @@
+/* ===================================================================
+   أنماط صفحة التواصل لتخصيص التدريب (CustomizedContactPage)
+   — المسار /customized-training/contact
+   كل المحدّدات معزولة تحت الصنف الجذر .customized-contact-page
+   (صنف الغلاف الأصلي .pageWrapper أصبح هو الجذر نفسه — نُقلت تصريحاته
+   إلى قاعدة .customized-contact-page).
+   الأصناف العامة (container / btn-primary ...) تُركت في global.css.
+   بادئة الأنيميشن المخصصة لهذه الصفحة: ctc- (لا توجد @keyframes هنا حالياً).
+   =================================================================== */
+
+.customized-contact-page {
+  background-color: var(--background);
+  min-height: 100vh;
+}
+
+/* Hero Section */
+.customized-contact-page .hero {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--primary-50) 100%);
+  padding: var(--spacing-2xl) 0;
+  border-bottom: 1px solid var(--neutral-200);
+  position: relative;
+  overflow: hidden;
+}
+
+.customized-contact-page .heroBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background-size: cover;
+  background-position: center;
+  opacity: 0.05;
+  z-index: 0;
+}
+
+.customized-contact-page .heroContainer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.customized-contact-page .badge {
+  display: inline-block;
+  background-color: var(--accent-50);
+  color: var(--accent-700);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: var(--text-body2);
+  font-weight: 700;
+  margin-bottom: var(--spacing-md);
+  border: 1px solid rgba(198, 156, 56, 0.3);
+}
+
+.customized-contact-page .title {
+  font-size: var(--text-h1);
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-md);
+  font-weight: 800;
+}
+
+.customized-contact-page .subtitle {
+  font-size: var(--text-body1);
+  color: var(--secondary-900);
+  line-height: 1.8;
+}
+
+/* Main Container */
+.customized-contact-page .mainContainer {
+  /* مسافة سائلة (responsive) بين قسم الـ Hero وبطاقة النموذج تتناسب مع حجم شاشة الجهاز.
+     استُبدل التراكب الثابت السابق (margin-top: -60px) الذي كان يقرّب/يُلصق البطاقة بالـ Hero
+     (بل ويتراكب عليه على الجوال). حدّا الـ clamp يتكيّفان تلقائياً عبر رموز المسافات. */
+  padding-top: clamp(var(--spacing-xl), 5vw, var(--spacing-3xl));
+  padding-bottom: var(--spacing-3xl);
+  position: relative;
+  z-index: 2;
+}
+
+.customized-contact-page .formWrapper {
+  background-color: var(--surface);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--neutral-200);
+  padding: var(--spacing-2xl);
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.customized-contact-page .formHeader {
+  margin-bottom: var(--spacing-2xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--neutral-200);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.customized-contact-page .formHeader h2 {
+  font-size: 24px;
+  color: var(--secondary-900);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.customized-contact-page .formHeaderIcon {
+  width: 32px;
+  height: 32px;
+  color: var(--primary-600);
+  background-color: var(--primary-50);
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.customized-contact-page .sectionTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--secondary-800);
+  margin-bottom: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.customized-contact-page .sectionTitle::before {
+  content: '';
+  width: 4px;
+  height: 20px;
+  background-color: var(--primary-500);
+  border-radius: 4px;
+}
+
+.customized-contact-page .formGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-2xl);
+}
+
+@media (min-width: 768px) {
+  .customized-contact-page .formGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+  }
+}
+
+.customized-contact-page .formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.customized-contact-page .formGroup.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.customized-contact-page .label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--secondary-800);
+}
+
+.customized-contact-page .input,
+.customized-contact-page .select,
+.customized-contact-page .textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  color: var(--secondary-900);
+  background-color: var(--surface);
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.customized-contact-page .select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f2937' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: left 16px center;
+  background-size: 18px;
+  padding-left: 40px;
+}
+
+.customized-contact-page .textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.customized-contact-page .input:focus,
+.customized-contact-page .select:focus,
+.customized-contact-page .textarea:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 4px rgba(0, 156, 117, 0.1);
+}
+
+.customized-contact-page .input::placeholder,
+.customized-contact-page .textarea::placeholder {
+  color: var(--neutral-400);
+}
+
+/* مواءمة حقل الهاتف (.phone-input) مع حدود بقية الحقول في هذه الصفحة
+   (سماكة 1.5px ولون neutral-300 وظل التركيز نفسه). */
+.customized-contact-page .phone-input .pi-field {
+  border-width: 1.5px;
+  border-color: var(--neutral-300);
+}
+
+.customized-contact-page .phone-input .pi-field:focus-within,
+.customized-contact-page .phone-input .pi-field.pi-open {
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 4px rgba(0, 156, 117, 0.1);
+}
+
+/* مواءمة القائمة القابلة للبحث (البلد/المدينة) مع حدود حقول هذه الصفحة
+   (سماكة 1.5px ولون neutral-300، وارتفاع/بادينغ مطابق، وظل التركيز نفسه). */
+.customized-contact-page .searchable-select .ss-control {
+  padding: 14px 16px;
+  border-width: 1.5px;
+  border-color: var(--neutral-300);
+  font-size: 15px;
+}
+
+.customized-contact-page .searchable-select .ss-control:focus-visible,
+.customized-contact-page .searchable-select .ss-control.ss-open {
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 4px rgba(0, 156, 117, 0.1);
+}
+
+/* صفّ «عدد المشاركين المتوقع»: القائمة وحقل الرقم (عند اختيار «عدد آخر») في سطر واحد.
+   عند عرض القائمة وحدها تملأ السطر؛ وعند ظهور حقل الرقم يتقاسمان السطر جنباً إلى جنب. */
+.customized-contact-page .participantCountRow {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: stretch;
+}
+
+.customized-contact-page .participantCountRow .select {
+  flex: 1.4 1 0;
+  min-width: 0;
+}
+
+.customized-contact-page .participantCountRow .input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Radio Buttons for Options */
+.customized-contact-page .radioGroup {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.customized-contact-page .radioOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 1.5px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1;
+  min-width: 150px;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--secondary-700);
+  background-color: var(--surface);
+}
+
+.customized-contact-page .radioOption:hover {
+  background-color: var(--neutral-50);
+  border-color: var(--primary-300);
+}
+
+.customized-contact-page .radioOption.active {
+  background-color: var(--primary-50);
+  border-color: var(--primary-500);
+  color: var(--primary-900);
+
+}
+
+.customized-contact-page .radioInput {
+  display: none;
+}
+
+.customized-contact-page .submitBtn {
+  width: 100%;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: var(--spacing-xl);
+}
+
+.customized-contact-page .submitBtnIcon {
+  width: 24px;
+  height: 24px;
+}
+
+/* Success State */
+.customized-contact-page .successState {
+  text-align: center;
+  padding: var(--spacing-3xl) var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.customized-contact-page .successIconWrapper {
+  width: 80px;
+  height: 80px;
+  background-color: var(--primary-50);
+  color: var(--primary-600);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.customized-contact-page .successIcon {
+  width: 40px;
+  height: 40px;
+}
+
+.customized-contact-page .successTitle {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-md);
+}
+
+.customized-contact-page .successText {
+  font-size: 16px;
+  color: var(--secondary-700);
+  line-height: 1.8;
+  max-width: 500px;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.customized-contact-page .backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}

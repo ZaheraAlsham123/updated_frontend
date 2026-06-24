@@ -1,0 +1,503 @@
+/* =====================================================================
+   أنماط صفحة تفاصيل برنامج التدريب والسياحة (TourismDetailsPage)
+   معزولة تحت الصنف الجذر .tourism-details-page.
+   المصدر: courses/[id]/details.module.css (مُعاد استخدامه لتوحيد الهوية البصرية).
+   الأصناف العامة (container) تبقى عامة في global.css.
+   ملاحظة: أنماط الصنف الجذر (.pageWrapper الأصلي) نُقلت إلى .tourism-details-page.
+   ===================================================================== */
+
+.tourism-details-page {
+  background-color: var(--background);
+  min-height: 100vh;
+}
+
+/* ===================== قسم الـ Hero ===================== */
+.tourism-details-page .hero {
+  position: relative;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--primary-50) 100%);
+  color: var(--secondary-900);
+  padding: 100px 0 60px;
+  overflow: hidden;
+}
+
+.tourism-details-page .heroBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.1;
+  background-image: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.4) 0%, transparent 50%);
+  z-index: 1;
+}
+
+.tourism-details-page .heroContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-2xl);
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 992px) {
+  .tourism-details-page .heroContainer {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.tourism-details-page .badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background-color: var(--accent-50);
+  color: var(--accent-700);
+  border: 1px solid rgba(198, 156, 56, 0.3);
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  backdrop-filter: blur(4px);
+}
+
+.tourism-details-page .title {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: var(--spacing-md);
+  color: var(--secondary-900);
+}
+
+@media (min-width: 768px) {
+  .tourism-details-page .title {
+    font-size: 42px;
+  }
+}
+
+.tourism-details-page .subtitle {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-xl);
+  max-width: 90%;
+}
+
+@media (min-width: 768px) {
+  .tourism-details-page .subtitle {
+    font-size: 18px;
+  }
+}
+
+.tourism-details-page .metaTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.tourism-details-page .metaTag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--neutral-300);
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--secondary-900);
+  box-shadow: var(--shadow-sm);
+}
+
+.tourism-details-page .metaIcon {
+  width: 20px;
+  height: 20px;
+  color: var(--primary-500);
+}
+
+.tourism-details-page .heroActions {
+  margin-top: var(--spacing-xl);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tourism-details-page .heroBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--primary-500);
+  color: white;
+  padding: 14px 32px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 16px;
+  box-shadow: 0 8px 20px rgba(0, 156, 117, 0.25);
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.tourism-details-page .heroBtn:hover {
+  background-color: var(--primary-600);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0, 156, 117, 0.35);
+}
+
+.tourism-details-page .heroBtn svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.tourism-details-page .heroBtn:hover svg {
+  transform: translateX(-5px);
+}
+
+.tourism-details-page .heroVisual {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.tourism-details-page .heroVisual img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+.tourism-details-page .instructorOverlay {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 16px 24px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tourism-details-page .instructorAvatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary-500);
+}
+
+.tourism-details-page .instructorOverlay p {
+  margin: 0;
+}
+
+.tourism-details-page .instructorLabel {
+  font-size: 12px;
+  color: var(--neutral-500);
+  font-weight: 600;
+}
+
+.tourism-details-page .instructorName {
+  font-size: 16px;
+  color: var(--secondary-900);
+  font-weight: 800;
+}
+
+/* ===================== منطقة المحتوى الرئيسية ===================== */
+.tourism-details-page .contentGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-2xl);
+  padding: var(--spacing-3xl) 0;
+}
+
+@media (min-width: 992px) {
+  .tourism-details-page .contentGrid {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+.tourism-details-page .mainCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+}
+
+.tourism-details-page .sectionCard {
+  background-color: white;
+  border-radius: 24px;
+  padding: var(--spacing-xl);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  border: 1px solid var(--neutral-300);
+}
+
+@media (min-width: 768px) {
+  .tourism-details-page .sectionCard {
+    padding: var(--spacing-2xl);
+  }
+}
+
+.tourism-details-page .sectionTitle {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+  padding-right: 16px;
+}
+
+.tourism-details-page .sectionTitle::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 24px;
+  background-color: var(--primary-500);
+  border-radius: 4px;
+}
+
+.tourism-details-page .description {
+  color: var(--neutral-500);
+  line-height: 1.9;
+  font-size: 16px;
+  white-space: pre-line;
+}
+
+/* ===================== الأكورديون (ماذا ستتعلم + الأسئلة الشائعة) ===================== */
+.tourism-details-page .accordionList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tourism-details-page .accordionItem {
+  border: 1px solid var(--neutral-300);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.tourism-details-page .accordionItem[open] {
+  border-color: var(--primary-500);
+  box-shadow: 0 4px 15px rgba(0, 156, 117, 0.1);
+}
+
+.tourism-details-page .accordionHeader {
+  padding: 16px 20px;
+  font-weight: 600;
+  color: var(--secondary-900);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.tourism-details-page .accordionHeader::-webkit-details-marker {
+  display: none;
+}
+
+.tourism-details-page .accordionHeader::after {
+  content: '+';
+  font-size: 20px;
+  color: var(--primary-500);
+  transition: transform 0.3s ease;
+}
+
+.tourism-details-page .accordionItem[open] .accordionHeader::after {
+  content: '−';
+  transform: rotate(180deg);
+}
+
+.tourism-details-page .accordionContent {
+  padding: 0 20px 20px;
+  color: var(--neutral-500);
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* ===================== قسم المدرب ===================== */
+.tourism-details-page .trainerCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  align-items: center;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .tourism-details-page .trainerCard {
+    flex-direction: row;
+    text-align: right;
+  }
+}
+
+.tourism-details-page .trainerImageLarge {
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+  object-fit: cover;
+  border: 4px solid var(--primary-100);
+}
+
+.tourism-details-page .trainerInfo h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--secondary-900);
+  margin-bottom: 8px;
+}
+
+.tourism-details-page .trainerInfo .trainerTitle {
+  color: var(--primary-600);
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.tourism-details-page .trainerInfo p {
+  color: var(--neutral-500);
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* ===================== الشريط الجانبي ===================== */
+.tourism-details-page .sidebar {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.tourism-details-page .enrollCard {
+  background-color: white;
+  border-radius: 24px;
+  padding: var(--spacing-xl);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--neutral-300);
+  position: relative;
+  overflow: hidden;
+}
+
+.tourism-details-page .badgeHighlight {
+  display: inline-block;
+  background-color: #FEF3C7;
+  color: #D97706;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: var(--spacing-lg);
+  border: 1px solid #FDE68A;
+}
+
+.tourism-details-page .badgeLimited {
+  display: inline-block;
+  background-color: #FEE2E2;
+  color: #EF4444;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: var(--spacing-lg);
+  border: 1px solid #FECACA;
+}
+
+.tourism-details-page .priceRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: var(--spacing-lg);
+}
+
+.tourism-details-page .price {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--secondary-900);
+}
+
+.tourism-details-page .originalPrice {
+  font-size: 20px;
+  color: var(--neutral-500);
+  text-decoration: line-through;
+  font-weight: 500;
+}
+
+.tourism-details-page .actionBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  margin-bottom: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.tourism-details-page .btnPrimary {
+  background-color: var(--primary-500);
+  color: white;
+  border: none;
+  box-shadow: 0 8px 20px rgba(0, 156, 117, 0.3);
+}
+
+.tourism-details-page .btnPrimary:hover {
+  background-color: var(--primary-600);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(0, 156, 117, 0.4);
+}
+
+.tourism-details-page .includesList {
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--neutral-300);
+}
+
+.tourism-details-page .includesTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-md);
+}
+
+.tourism-details-page .includesItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: var(--secondary-500);
+  font-size: 15px;
+}
+
+.tourism-details-page .includesIcon {
+  width: 20px;
+  height: 20px;
+  color: var(--primary-500);
+  flex-shrink: 0;
+}
+
+/* =====================================================================
+   هوامش أفقية متجاوبة — الهاتف واللوحي فقط (أُضيفت 2026-06-18)
+   تُبعد محتوى صفحة التفاصيل عن حواف الشاشة على الأجهزة الصغيرة بقيمة
+   *سائلة* تتدرّج مع عرض الشاشة (20px على الهواتف الصغيرة ← 40px على
+   اللوحي). لا تُطبَّق على الشاشات المكتبية (≥992px) للحفاظ على العرض
+   الكامل. الهامش على .container فقط، لذا تبقى خلفية الـhero ممتدّة كاملة.
+   ===================================================================== */
+@media (max-width: 991px) {
+  .tourism-details-page .container {
+    padding-inline: clamp(20px, 5vw, 40px);
+  }
+}

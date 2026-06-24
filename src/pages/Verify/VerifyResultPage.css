@@ -1,0 +1,323 @@
+/* ===================================================================
+   أنماط صفحة نتيجة التحقق من الشهادة (VerifyResultPage)
+   كل المحددات معزولة تحت الصنف الجذر .verify-result-page لتفادي
+   التضارب مع الأنماط العامة. أنماط صنف الغلاف الأعلى في المصدر
+   (.container) نُقلت إلى .verify-result-page نفسه. لا توجد @keyframes
+   في هذه الصفحة (بادئة المفاتيح المخصصة لها هي vr- عند الحاجة).
+   الأصناف العامة (container, btn-primary ...) تُركت بلا تنسيق هنا.
+   =================================================================== */
+.verify-result-page {
+  background-color: var(--background);
+  min-height: calc(100vh - 80px);
+  padding: var(--spacing-3xl) 0;
+}
+
+.verify-result-page .verifyWrapper {
+  width: 100%;
+}
+
+.verify-result-page .headerTitle {
+  margin-bottom: var(--spacing-xl);
+}
+
+.verify-result-page .headerTitle h1 {
+  font-size: var(--text-h2);
+  color: var(--secondary-900);
+}
+
+.verify-result-page .contentGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-3xl);
+  /* Increased gap slightly for better breathing room */
+}
+
+@media (min-width: 992px) {
+  .verify-result-page .contentGrid {
+    grid-template-columns: 1fr 2fr;
+    /* Info takes 1 part, Certificate takes 2 parts */
+  }
+}
+
+/* Left Column */
+.verify-result-page .infoColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.verify-result-page .verificationBox {
+  background-color: var(--primary-50);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  display: flex;
+  gap: var(--spacing-lg);
+}
+
+.verify-result-page .profileIcon {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  background-color: var(--surface);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--neutral-300);
+}
+
+.verify-result-page .verifiedBadge {
+  position: absolute;
+  bottom: 0;
+  right: -5px;
+  background-color: var(--surface);
+  border-radius: 50%;
+  font-size: 16px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.verify-result-page .verificationDetails h2 {
+  font-size: var(--text-h3);
+  margin-bottom: var(--spacing-xs);
+}
+
+.verify-result-page .verificationDetails .date {
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+  color: var(--secondary-900);
+}
+
+.verify-result-page .verificationDetails .duration {
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+  color: var(--secondary-900);
+}
+
+.verify-result-page .verificationDetails .verifyText {
+  color: var(--neutral-500);
+  font-size: var(--text-body2);
+  line-height: 1.5;
+}
+
+.verify-result-page .verificationDetails .verifyText strong {
+  text-decoration: underline;
+  color: var(--secondary-900);
+}
+
+.verify-result-page .courseBox {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) 0;
+  border-top: 1px solid var(--neutral-300);
+  border-bottom: 1px solid var(--neutral-300);
+}
+
+.verify-result-page .courseLogo {
+  width: 50px;
+  height: 50px;
+  background-color: var(--primary-100);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-500);
+  font-weight: bold;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.verify-result-page .courseInfo {
+  flex-grow: 1;
+}
+
+.verify-result-page .courseInfo h3 {
+  font-size: var(--text-body1);
+  margin-bottom: 4px;
+}
+
+.verify-result-page .courseInfo p {
+  font-size: var(--text-body2);
+  color: var(--neutral-500);
+}
+
+.verify-result-page .enrollBtn {
+  flex-shrink: 0;
+}
+
+.verify-result-page .skillsSection h3 {
+  font-size: var(--text-body1);
+  margin-bottom: var(--spacing-md);
+}
+
+.verify-result-page .skillsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.verify-result-page .skillPill {
+  background-color: var(--secondary-50);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-body2);
+  color: var(--secondary-900);
+  font-weight: 500;
+}
+
+/* Right Column */
+.verify-result-page .certificateVisual {
+  background-color: var(--surface);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+.verify-result-page .certInner {
+  border: 4px solid var(--secondary-50);
+  padding: var(--spacing-2xl);
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+  position: relative;
+  background-image: linear-gradient(to bottom right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h10v10H0z" fill="%23f0f0f0" fill-opacity="0.5"/></svg>');
+}
+
+.verify-result-page .certHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.verify-result-page .certLogo {
+  font-weight: bold;
+  font-size: var(--text-h3);
+  color: var(--secondary-900);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.verify-result-page .certLogo span {
+  color: var(--primary-500);
+}
+
+.verify-result-page .certTitleRight {
+  font-family: serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--neutral-500);
+  text-transform: uppercase;
+  background-color: var(--secondary-50);
+  padding: var(--spacing-sm) var(--spacing-md);
+  position: absolute;
+  top: 0;
+  left: 40px;
+  /* Coursera's ribbon is on the right, but since this is RTL, left is visually correct. Let's make it look like a ribbon */
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.verify-result-page .certBody {
+  flex-grow: 1;
+}
+
+.verify-result-page .certDate {
+  font-family: monospace;
+  color: var(--neutral-500);
+  font-size: 12px;
+  margin-bottom: var(--spacing-md);
+}
+
+.verify-result-page .certName {
+  font-size: var(--text-h1);
+  font-family: serif;
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-md);
+}
+
+.verify-result-page .certHasCompleted {
+  font-size: 14px;
+  color: var(--neutral-500);
+  margin-bottom: var(--spacing-md);
+}
+
+.verify-result-page .certCourse {
+  font-size: var(--text-h2);
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-md);
+  font-family: serif;
+}
+
+.verify-result-page .certAuth {
+  font-size: 12px;
+  color: var(--neutral-500);
+  max-width: 80%;
+}
+
+.verify-result-page .certFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: var(--spacing-xl);
+}
+
+.verify-result-page .sign {
+  border-top: 1px solid var(--neutral-300);
+  padding-top: 8px;
+  text-align: center;
+  width: 150px;
+}
+
+.verify-result-page .sign p {
+  font-size: 10px;
+  color: var(--neutral-500);
+}
+
+.verify-result-page .signImage {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 24px;
+  color: var(--secondary-900);
+  margin-bottom: 4px;
+}
+
+.verify-result-page .certVerifyLink {
+  text-align: left;
+  /* LTR inside RTL */
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.verify-result-page .qrCode {
+  border: 1px solid var(--neutral-200);
+  padding: 4px;
+  background-color: #fff;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.verify-result-page .certVerifyLink p {
+  font-size: 10px;
+  color: var(--neutral-500);
+}
+
+.verify-result-page .certVerifyLink a {
+  font-size: 10px;
+  color: var(--primary-500);
+  text-decoration: none;
+  font-family: monospace;
+}

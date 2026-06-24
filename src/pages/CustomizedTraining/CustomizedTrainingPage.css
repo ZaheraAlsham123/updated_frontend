@@ -1,0 +1,571 @@
+/* ===================================================================
+   أنماط صفحة التدريب المخصص (CustomizedTrainingPage) — المسار /customized-training
+   كل المحدّدات معزولة تحت الصنف الجذر .customized-training-page
+   (صنف الغلاف الأصلي .container أصبح هو الجذر نفسه).
+   الأصناف العامة (container / btn-primary ...) تُركت في global.css.
+   بادئة الأنيميشن المخصصة لهذه الصفحة: ctr- (لا توجد @keyframes هنا حالياً).
+   =================================================================== */
+
+.customized-training-page {
+  background-color: var(--background);
+  padding-bottom: var(--spacing-3xl);
+}
+
+/* Hero Section */
+.customized-training-page .hero {
+  padding: var(--spacing-3xl) 0;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--primary-50) 100%);
+  overflow: hidden;
+}
+
+.customized-training-page .heroContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-3xl);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .customized-training-page .heroContainer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.customized-training-page .heroContent {
+  max-width: 600px;
+}
+
+@media (max-width: 1023px) {
+  .customized-training-page .heroContent {
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .customized-training-page .subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .customized-training-page .heroContainer {
+    gap: var(--spacing-xl);
+  }
+}
+
+.customized-training-page .badge {
+  display: inline-block;
+  background-color: var(--accent-50);
+  color: var(--accent-700);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: var(--text-body2);
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  border: 1px solid rgba(198, 156, 56, 0.3);
+}
+
+.customized-training-page .title {
+  margin-bottom: var(--spacing-lg);
+  color: var(--secondary-900);
+  font-size: var(--text-h1);
+}
+
+.customized-training-page .highlight {
+  color: var(--primary-500);
+}
+
+.customized-training-page .subtitle {
+  font-size: var(--text-body1);
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-2xl);
+  line-height: 1.8;
+}
+
+.customized-training-page .heroVisual {
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.customized-training-page .heroImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-xl);
+}
+
+.customized-training-page .heroImageContainer {
+  position: relative;
+  z-index: 2;
+  border: 10px solid #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  width: 100%;
+}
+
+.customized-training-page .heroImage {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1.35;
+  object-fit: cover;
+  display: block;
+}
+
+.customized-training-page .decorativeShape1 {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  width: 120px;
+  height: 120px;
+  border: 4px dashed var(--accent-300);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.customized-training-page .decorativeShape3 {
+  position: absolute;
+  top: 50%;
+  right: -20px;
+  width: 60px;
+  height: 60px;
+  background-color: var(--primary-100);
+  border-radius: 50%;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+/* Search Bar Section */
+.customized-training-page .searchSection {
+  padding: var(--spacing-xl) 0;
+  margin-top: var(--spacing-xl);
+}
+
+.customized-training-page .searchContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.customized-training-page .searchWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  align-items: center;
+}
+
+.customized-training-page .searchInput {
+  width: 100%;
+  padding: 18px 24px;
+  padding-right: 60px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--neutral-100);
+  background-color: var(--surface);
+  font-size: 18px;
+  color: var(--secondary-900);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: all var(--transition-normal);
+}
+
+.customized-training-page .searchInput:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 10px 30px rgba(0, 156, 117, 0.12), 0 0 0 4px rgba(0, 156, 117, 0.1);
+}
+
+.customized-training-page .searchInput::placeholder {
+  color: var(--neutral-400);
+}
+
+.customized-training-page .searchIcon {
+  position: absolute;
+  right: 24px;
+  width: 26px;
+  height: 26px;
+  color: var(--primary-500);
+  pointer-events: none;
+}
+
+.customized-training-page .searchButton {
+  position: absolute;
+  left: 10px;
+  background-color: var(--primary-500);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 12px 36px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.customized-training-page .searchButton:hover {
+  background-color: var(--primary-700);
+}
+
+.customized-training-page .mainContent {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--spacing-2xl);
+  padding: var(--spacing-2xl) 0;
+}
+
+@media (max-width: 992px) {
+  .customized-training-page .mainContent {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Filters Sidebar */
+.customized-training-page .sidebar {
+  background-color: var(--surface);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--neutral-300);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.customized-training-page .filterGroup {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--neutral-300);
+}
+
+.customized-training-page .filterGroup:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.customized-training-page .filterGroup h3 {
+  font-size: 16px;
+  color: var(--secondary-700);
+  margin-bottom: var(--spacing-md);
+}
+
+.customized-training-page .filterLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--neutral-500);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.customized-training-page .filterLabel:hover {
+  color: var(--primary-600);
+}
+
+/* Advanced Filters */
+.customized-training-page .datePicker {
+  width: 100%;
+  padding: 12px 4px 12px 8px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--secondary-700);
+  outline: none;
+  transition: border-color 0.2s;
+  background-color: var(--surface);
+  font-weight: 500;
+}
+
+.customized-training-page .datePicker:focus {
+  border-color: var(--primary-500);
+  box-shadow: 0 10px 30px rgba(0, 156, 117, 0.12), 0 0 0 4px rgba(0, 156, 117, 0.1);
+}
+
+.customized-training-page .priceSliderContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.customized-training-page .priceSlider {
+  width: 100%;
+  accent-color: var(--primary-500);
+}
+
+.customized-training-page .priceValue {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-600);
+  text-align: left;
+}
+
+/* 3D Grid Layout */
+.customized-training-page .coursesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-xl);
+  perspective: 1000px;
+  /* Gives a 3D space for children */
+}
+
+@media (max-width: 1200px) {
+  .customized-training-page .coursesGrid {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .customized-training-page .coursesGrid {
+    grid-template-columns: 1fr;
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+}
+
+/* Premium 3D Card */
+.customized-training-page .courseCard {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--neutral-100);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.customized-training-page .courseCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.customized-training-page .cardCover {
+  position: relative;
+  height: 200px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.customized-training-page .coverImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.customized-training-page .locationBadge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.customized-training-page .additionalActivityBadge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  background: linear-gradient(90deg, var(--primary-500) 0%, var(--primary-700) 100%);
+  color: white;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow-sm);
+
+}
+
+.customized-training-page .cardContent {
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.customized-training-page .courseTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--secondary-700);
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.4;
+}
+
+.customized-training-page .courseDescription {
+  font-size: 13px;
+  color: var(--neutral-500);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-md);
+  flex-grow: 1;
+}
+
+.customized-training-page .trainerInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px dashed var(--neutral-300);
+}
+
+.customized-training-page .trainerImage {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary-100);
+}
+
+.customized-training-page .trainerName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secondary-500);
+}
+
+.customized-training-page .metaInfo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.customized-training-page .metaItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--neutral-500);
+  font-weight: 500;
+}
+
+.customized-training-page .metaIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--primary-500);
+}
+
+.customized-training-page .cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--neutral-300);
+}
+
+.customized-training-page .priceContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.customized-training-page .originalPrice {
+  font-size: 12px;
+  color: var(--neutral-500);
+  text-decoration: line-through;
+}
+
+.customized-training-page .currentPrice {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary-600);
+}
+
+.customized-training-page .detailsBtn {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+/* Pagination Styles */
+.customized-training-page .pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: var(--spacing-3xl);
+  gap: var(--spacing-sm);
+}
+
+.customized-training-page .pageItem {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 600;
+  color: var(--neutral-600);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.customized-training-page .pageItem:hover {
+  background-color: var(--neutral-100);
+  color: var(--secondary-900);
+}
+
+.customized-training-page .pageItem.active {
+  background-color: var(--primary-500);
+  color: white;
+}
+
+.customized-training-page .pageArrow {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-900);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.customized-training-page .pageArrow:hover {
+  color: var(--primary-500);
+}
+
+@media (max-width: 480px) {
+  .customized-training-page .heroContainer {
+    gap: var(--spacing-xs);
+  }
+
+  .customized-training-page .heroImageWrapper {
+    padding: var(--spacing-xs);
+  }
+
+  .customized-training-page .subtitle {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .customized-training-page .searchInput {
+    font-size: 14px;
+    padding-right: 50px;
+  }
+
+  .customized-training-page .searchButton {
+    padding: 12px 24px;
+    font-weight: 400;
+    font-size: 14px;
+  }
+}

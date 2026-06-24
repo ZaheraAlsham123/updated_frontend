@@ -1,0 +1,794 @@
+/* =====================================================================
+   أنماط صفحة الدورات (CoursesPage) — معزولة تحت الصنف الجذر .courses-page
+   المصدر: دمج in-person-courses.module.css (الأساس) + online-courses.module.css.
+   - الأصناف العامة (container، btn-*) تبقى عامة في global.css.
+   - اسم الحركة float بُدّل إلى crs-float لتفادي التضارب.
+   - أنماط غلاف البطاقة المختلفة بين الأونلاين والحضوري (coverLogo/coverTitle/
+     coverSubtitle/coverBadge) عُزلت تحت .courseCoverOnline للبطاقة الخضراء
+     مع بقاء قيم الحضوري الافتراضية للبطاقة الصفراء.
+   - ترقيم الصفحات يأتي من مكوّن Pagination المشترك (Pagination.css).
+   ===================================================================== */
+
+.courses-page {
+  background-color: var(--background);
+  padding-bottom: var(--spacing-3xl);
+}
+
+/* ===================== قسم الـ Hero ===================== */
+.courses-page .hero {
+  padding: var(--spacing-3xl) 0;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--primary-50) 100%);
+  overflow: hidden;
+}
+
+.courses-page .heroContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-3xl);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .courses-page .heroContainer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.courses-page .heroContent {
+  max-width: 600px;
+}
+
+@media (max-width: 1023px) {
+  .courses-page .heroContent {
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .courses-page .subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .courses-page .heroContainer {
+    gap: var(--spacing-xl);
+  }
+}
+
+.courses-page .badge {
+  display: inline-block;
+  background-color: var(--accent-50);
+  color: var(--accent-700);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: var(--text-body2);
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  border: 1px solid rgba(198, 156, 56, 0.3);
+}
+
+.courses-page .title {
+  margin-bottom: var(--spacing-lg);
+  color: var(--secondary-900);
+  font-size: var(--text-h1);
+}
+
+.courses-page .highlight {
+  color: var(--primary-500);
+}
+
+.courses-page .subtitle {
+  font-size: var(--text-body1);
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-2xl);
+  line-height: 1.8;
+}
+
+.courses-page .heroActions {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.courses-page .heroVisual {
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.courses-page .heroImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-xl);
+}
+
+.courses-page .heroImageContainer {
+  position: relative;
+  z-index: 2;
+  border: 10px solid #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  width: 100%;
+}
+
+.courses-page .heroImage {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.courses-page .decorativeShape1 {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  width: 120px;
+  height: 120px;
+  border: 4px dashed var(--accent-300);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.courses-page .decorativeShape2 {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  z-index: 3;
+  color: var(--primary-500);
+}
+
+.courses-page .decorativeShape3 {
+  position: absolute;
+  top: 50%;
+  right: -20px;
+  width: 60px;
+  height: 60px;
+  background-color: var(--primary-100);
+  border-radius: 50%;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+.courses-page .floatingCard {
+  position: absolute;
+  background-color: var(--surface);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  z-index: 10;
+}
+
+.courses-page .floatingCardTopLeft {
+  top: -20px;
+  left: -20px;
+  animation: crs-float 6s ease-in-out infinite reverse;
+}
+
+.courses-page .floatingCardBottomRight {
+  bottom: -20px;
+  right: -20px;
+  animation: crs-float 6s ease-in-out infinite;
+}
+
+@keyframes crs-float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.courses-page .cardIcon {
+  font-size: 32px;
+}
+
+.courses-page .iconOutline {
+  width: 24px;
+  height: 24px;
+  color: var(--primary-500);
+}
+
+.courses-page .mainContent {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--spacing-2xl);
+  padding: var(--spacing-2xl) 0;
+}
+
+@media (max-width: 992px) {
+  .courses-page .mainContent {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .courses-page .heroContainer {
+    gap: var(--spacing-xs);
+  }
+
+  .courses-page .heroImageWrapper {
+
+    padding: var(--spacing-xs);
+  }
+
+  .courses-page .subtitle {
+
+    margin-bottom: var(--spacing-xs);
+
+  }
+}
+
+/* ===================== الشريط الجانبي للفلاتر ===================== */
+.courses-page .sidebar {
+  background-color: var(--surface);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--neutral-300);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.courses-page .filterGroup {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--neutral-300);
+}
+
+.courses-page .filterGroup:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.courses-page .filterGroup h3 {
+  font-size: 16px;
+  color: var(--secondary-700);
+  margin-bottom: var(--spacing-md);
+}
+
+.courses-page .filterLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--neutral-500);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.courses-page .filterLabel:hover {
+  color: var(--primary-600);
+}
+
+/* ===================== فلاتر متقدّمة ===================== */
+.courses-page .datePicker {
+  width: 100%;
+  padding: 12px 4px 12px 8px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--secondary-700);
+  outline: none;
+  transition: border-color 0.2s;
+  background-color: var(--surface);
+  font-weight: 500;
+}
+
+.courses-page .datePicker:focus {
+  border-color: var(--primary-500);
+  box-shadow: 0 10px 30px rgba(0, 156, 117, 0.12), 0 0 0 4px rgba(0, 156, 117, 0.1);
+}
+
+.courses-page .priceSliderContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.courses-page .priceSlider {
+  width: 100%;
+  accent-color: var(--primary-500);
+}
+
+.courses-page .priceValue {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-600);
+  text-align: left;
+}
+
+.courses-page .coursesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+  perspective: 1000px;
+}
+
+@media (max-width: 1200px) {
+  .courses-page .coursesGrid {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .courses-page .coursesGrid {
+    grid-template-columns: 1fr;
+    margin-left: 16px;
+    margin-right: 16px;
+    perspective: 800px;
+  }
+}
+
+/* ===================== بطاقة الدورة (مشتركة) ===================== */
+.courses-page .courseCard {
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--neutral-100);
+  overflow: hidden;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.courses-page .courseCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ----- غلاف البطاقة الحضورية (أصفر) ----- */
+.courses-page .courseCoverInPerson {
+  height: 210px;
+  background: #FEF3C7;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: var(--secondary-900);
+}
+
+/* ----- غلاف البطاقة الأونلاين (أخضر) ----- */
+.courses-page .courseCoverOnline {
+  height: 210px;
+  background: #059669;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: white;
+}
+
+.courses-page .coverPattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.courses-page .coverCircle {
+  position: absolute;
+  right: -20px;
+  top: -40px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: #fff;
+  opacity: 0.1;
+}
+
+.courses-page .coverCircle2 {
+  position: absolute;
+  left: -40px;
+  bottom: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background-color: #fff;
+  opacity: 0.05;
+}
+
+/* صورة المدرب في غلاف البطاقة الحضورية */
+.courses-page .coverInstructor {
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  width: 40%;
+  max-width: 150px;
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+}
+
+.courses-page .coverInstructor img {
+  width: 100%;
+  height: 95%;
+  object-fit: cover;
+  object-position: top;
+  filter: drop-shadow(4px 4px 10px rgba(0, 0, 0, 0.2));
+}
+
+/* صورة المدرب في غلاف البطاقة الأونلاين */
+.courses-page .coverInstructorOnline {
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  width: 40%;
+  max-width: 150px;
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+}
+
+.courses-page .coverInstructorOnline img {
+  width: 100%;
+  height: 95%;
+  object-fit: cover;
+  object-position: top;
+  filter: drop-shadow(4px 4px 10px rgba(0, 0, 0, 0.2));
+}
+
+/* محتوى غلاف البطاقة الحضورية */
+.courses-page .coverContent {
+  position: relative;
+  z-index: 3;
+  width: 60%;
+  height: 100%;
+  margin-right: 0;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 15px;
+}
+
+/* محتوى غلاف البطاقة الأونلاين */
+.courses-page .coverContentOnline {
+  position: relative;
+  z-index: 3;
+  width: 60%;
+  height: 100%;
+  margin-right: 0;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 15px;
+}
+
+/* القيم الافتراضية لعناصر الغلاف (تخص البطاقة الحضورية الصفراء) */
+.courses-page .coverLogo {
+  height: 50px;
+  margin-bottom: 8px;
+  object-fit: contain;
+}
+
+.courses-page .coverTitle {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+  margin-bottom: var(--spacing-xs);
+  margin-top: var(--spacing-md);
+  margin-left: 8px;
+  color: var(--secondary-900);
+}
+
+.courses-page .coverSubtitle {
+  font-size: 13px;
+  opacity: 0.8;
+  margin-bottom: auto;
+}
+
+.courses-page .coverBadge {
+  background-color: #fffcf0dc;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--secondary-900);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
+
+/* تجاوزات عناصر غلاف البطاقة الأونلاين (الخضراء) */
+.courses-page .courseCoverOnline .coverLogo {
+  height: 50px;
+  margin-bottom: 8px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.courses-page .courseCoverOnline .coverTitle {
+  color: white;
+}
+
+.courses-page .courseCoverOnline .coverSubtitle {
+  color: rgba(255, 255, 255, 0.9);
+  opacity: 1;
+}
+
+.courses-page .courseCoverOnline .coverBadge {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.courses-page .liveDot {
+  width: 8px;
+  height: 8px;
+  background-color: #EF4444;
+  /* Red dot */
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ===================== محتوى البطاقة ===================== */
+.courses-page .cardContent {
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.courses-page .courseTypeInPerson {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--secondary-900);
+  background-color: #FEF3C7;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--spacing-sm);
+  align-self: flex-start;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
+}
+
+.courses-page .courseTypeOnline {
+  display: inline-block;
+  color: white;
+  background-color: #059669;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  align-self: flex-start;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
+}
+
+.courses-page .courseTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--secondary-700);
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.4;
+}
+
+.courses-page .courseDescription {
+  font-size: 13px;
+  color: var(--neutral-500);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-md);
+  flex-grow: 1;
+}
+
+.courses-page .trainerInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px dashed var(--neutral-300);
+}
+
+.courses-page .trainerImage {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary-100);
+}
+
+.courses-page .trainerName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secondary-500);
+}
+
+.courses-page .metaInfo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.courses-page .metaItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--neutral-500);
+  font-weight: 500;
+}
+
+.courses-page .metaIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--primary-500);
+}
+
+.courses-page .cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--neutral-300);
+}
+
+.courses-page .priceContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.courses-page .originalPrice {
+  font-size: 14px;
+  color: var(--neutral-500);
+  text-decoration: line-through;
+}
+
+.courses-page .currentPrice {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary-600);
+}
+
+.courses-page .detailsBtn {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+/* ===================== شريط البحث ===================== */
+.courses-page .searchSection {
+  padding: var(--spacing-xl) 0;
+  margin-top: var(--spacing-xl);
+}
+
+.courses-page .searchContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.courses-page .searchWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  align-items: center;
+}
+
+.courses-page .searchInput {
+  width: 100%;
+  padding: 18px 24px;
+  padding-right: 60px;
+  padding-left: 160px;
+  /* لتوفير مساحة لزر البحث وزر المسح */
+  border-radius: var(--radius-md);
+  border: 2px solid var(--neutral-100);
+  background-color: var(--surface);
+  font-size: 18px;
+  color: var(--secondary-900);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: all var(--transition-normal);
+}
+
+.courses-page .searchInput:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 10px 30px rgba(0, 156, 117, 0.12), 0 0 0 4px rgba(0, 156, 117, 0.1);
+}
+
+.courses-page .searchInput::placeholder {
+  color: var(--neutral-400);
+}
+
+.courses-page .searchIcon {
+  position: absolute;
+  right: 24px;
+  width: 26px;
+  height: 26px;
+  color: var(--primary-500);
+  pointer-events: none;
+}
+
+.courses-page .searchButton {
+  position: absolute;
+  left: 10px;
+  background-color: var(--primary-500);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 12px 36px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.courses-page .searchButton:hover {
+  background-color: var(--primary-700);
+}
+
+.courses-page .clearSearchBtn {
+  position: absolute;
+  left: 120px;
+  background-color: #ffcccc;
+  border-radius: 50%;
+  border: none;
+  color: var(--secondary-500);
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+  z-index: 10;
+}
+
+.courses-page .clearSearchBtn:hover {
+  color: var(--error-500);
+}
+
+@media (max-width: 480px) {
+  .courses-page .searchInput {
+    font-size: 14px;
+    padding-right: 50px;
+  }
+
+  .courses-page .searchButton {
+    padding: 12px 18px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .courses-page .searchIcon {
+    position: absolute;
+    right: 24px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .courses-page .clearSearchBtn {
+    left: 90px;
+  }
+}

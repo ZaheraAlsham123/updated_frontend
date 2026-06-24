@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"c:\\\\Users\\\\ASUS TUF GAMING F15\\\\Desktop\\\\Antigravity\\\\MITA_Academy_Website\" && wc -l src/utils/coursesData.ts && echo \"---EXPORTS---\" && grep -n \"export\" src/utils/coursesData.ts)",
+      "Read(//c/Users/ASUS TUF GAMING F15/Desktop/Antigravity/MITA_Academy_Website/**)"
+    ]
+  }
+}

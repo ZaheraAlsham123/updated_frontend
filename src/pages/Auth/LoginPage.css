@@ -1,0 +1,185 @@
+/* ===================================================================
+   أنماط صفحة تسجيل الدخول / إنشاء حساب (LoginPage)
+   الصنف الجذر: .login-page (يقابل authContainer في المصدر: عرض النموذج)
+   بطاقة بيضاء بظل وحدود + رأس بالشعار والعنوان + مجموعات حقول النموذج
+   + رابط نسيت كلمة المرور + نص/زر التبديل بين الوضعين.
+   الأصناف العامة (container، btn-primary) غير مسبَّقة وتبقى في global.css.
+   منقولة حرفياً من login.module.css.
+   =================================================================== */
+
+.login-page {
+  width: 100%;
+  max-width: 550px;
+}
+
+.login-page .card {
+  background-color: var(--surface);
+  padding: var(--spacing-3xl);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--neutral-300);
+  position: relative;
+}
+
+.login-page .header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.login-page .backButton {
+  position: absolute;
+  top: var(--spacing-xl);
+  left: var(--spacing-xl);
+  color: var(--primary-500);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs);
+}
+
+.login-page .backText {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-page .backButton:hover {
+  color: var(--primary-700);
+  transform: translateX(-4px);
+}
+
+.login-page .logoLink {
+  display: inline-block;
+  margin-bottom: var(--spacing-lg);
+}
+
+.login-page .logoImage {
+  object-fit: contain;
+}
+
+.login-page .header h2 {
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-xs);
+  font-size: var(--text-h3);
+}
+
+.login-page .header p {
+  color: var(--neutral-500);
+  font-size: var(--text-body2);
+}
+
+.login-page .formGroup {
+  margin-bottom: var(--spacing-lg);
+}
+
+.login-page .formGroup label {
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  font-size: var(--text-body2);
+  color: var(--secondary-700);
+  font-weight: 600;
+}
+
+.login-page .formGroup input {
+  width: 100%;
+  padding: var(--spacing-md);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: var(--text-body1);
+  transition: border-color var(--transition-fast);
+}
+
+.login-page .formGroup input:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px var(--primary-50);
+}
+
+/* حقل كلمة المرور: حاوية تحتوي الإدخال وزرّ العين */
+.login-page .passwordField {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* ترك مساحة لزرّ العين على جهة البداية (اليسار في RTL) */
+.login-page .passwordField input {
+  padding-left: 48px;
+}
+
+/* زرّ إظهار/إخفاء كلمة المرور */
+.login-page .passwordToggle {
+  position: absolute;
+  left: var(--spacing-sm);
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  color: var(--neutral-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.login-page .passwordToggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.login-page .passwordToggle:hover {
+  color: var(--primary-600);
+  background-color: var(--primary-50);
+}
+
+.login-page .forgotPassword {
+  text-align: left;
+  margin-bottom: var(--spacing-xl);
+}
+
+.login-page .forgotPassword a {
+  font-size: 14px;
+  color: var(--primary-500);
+  font-weight: 500;
+}
+
+.login-page .submitBtn {
+  width: 100%;
+  padding: var(--spacing-md);
+  font-size: 18px;
+}
+
+.login-page .toggleText {
+  text-align: center;
+  margin-top: var(--spacing-xl);
+  font-size: 14px;
+  color: var(--neutral-500);
+}
+
+.login-page .toggleBtn {
+  background: none;
+  border: none;
+  color: var(--primary-500);
+  font-weight: 700;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  padding: 0;
+  margin-right: 4px;
+}
+
+.login-page .toggleBtn:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .login-page .card {
+    /* تقليل المسافات الداخلية في الجوال ليأخذ المحتوى مساحة أعرض */
+    padding: 32px 20px;
+  }
+}

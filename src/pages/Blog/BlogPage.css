@@ -1,0 +1,386 @@
+/* ===================================================================
+   أنماط صفحة المدونة (BlogPage) — معزولة تحت الصنف الجذر .blog-page
+   منقولة حرفياً من blog.module.css في مشروع Next مع تسبيق كل المحدِّدات
+   بالجذر للحفاظ على التطابق البصري الكامل (Hero، الشريط الجانبي،
+   شبكة البطاقات، الترقيم). الأصناف العامة (container، btn-primary...)
+   تُركت دون تسبيق لأنها معرّفة في global.css.
+   =================================================================== */
+
+.blog-page {
+  background-color: var(--background);
+  padding-bottom: var(--spacing-3xl);
+}
+
+/* Hero Section */
+.blog-page .hero {
+  padding: var(--spacing-3xl) 0;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--primary-50) 100%);
+  overflow: hidden;
+}
+
+.blog-page .heroContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-2xl);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .blog-page .heroContainer {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--spacing-xl);
+  }
+}
+
+.blog-page .heroContent {
+  max-width: 600px;
+}
+
+.blog-page .badge {
+  display: inline-block;
+  background-color: var(--accent-50);
+  color: var(--accent-700);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: var(--text-body2);
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  border: 1px solid rgba(198, 156, 56, 0.3);
+}
+
+.blog-page .title {
+  font-size: clamp(32px, 5vw, 46px);
+  line-height: 1.25;
+  margin-bottom: var(--spacing-md);
+  color: var(--secondary-900);
+}
+
+.blog-page .highlight {
+  color: var(--primary-500);
+}
+
+.blog-page .subtitle {
+  font-size: 18px;
+  color: var(--secondary-900);
+  line-height: 1.9;
+  margin-bottom: var(--spacing-2xl);
+}
+
+/* Unique Contact Visual */
+.blog-page .heroImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-xl);
+}
+
+.blog-page .heroImageContainer {
+  position: relative;
+  z-index: 2;
+  border: 10px solid #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  width: 100%;
+}
+
+.blog-page .heroImage {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.35;
+  object-fit: cover;
+  display: block;
+}
+
+.blog-page .decorativeShape1 {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  width: 120px;
+  height: 120px;
+  border: 4px dashed var(--accent-300);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.blog-page .decorativeShape2 {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  z-index: 3;
+  color: var(--primary-500);
+}
+
+.blog-page .decorativeShape3 {
+  position: absolute;
+  top: 50%;
+  right: -20px;
+  width: 60px;
+  height: 60px;
+  background-color: var(--primary-100);
+  border-radius: 50%;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+.blog-page .mainContent {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--spacing-2xl);
+  padding: var(--spacing-2xl) 0;
+}
+
+@media (max-width: 992px) {
+  .blog-page .mainContent {
+    grid-template-columns: 1fr;
+
+  }
+}
+
+@media (max-width: 1023px) {
+  .blog-page .heroContent {
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+  }
+
+  .blog-page .subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .blog-page .heroContainer {
+    gap: var(--spacing-xl);
+  }
+}
+
+/* Filters Sidebar */
+.blog-page .sidebar {
+  background-color: var(--surface);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--neutral-300);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.blog-page .filterGroup {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--neutral-300);
+}
+
+.blog-page .filterGroup:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.blog-page .filterGroup h3 {
+  font-size: 16px;
+  color: var(--secondary-700);
+  margin-bottom: var(--spacing-md);
+}
+
+.blog-page .filterLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--neutral-500);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.blog-page .filterLabel:hover {
+  color: var(--primary-600);
+}
+
+/* 3D Grid Layout */
+.blog-page .coursesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-xl);
+  perspective: 1000px;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .blog-page .coursesGrid {
+    grid-template-columns: 1fr;
+    margin: 0 16px;
+    padding: 0;
+  }
+}
+
+/* Premium 3D Card */
+.blog-page .courseCard {
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--neutral-100);
+  overflow: hidden;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.blog-page .courseCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.blog-page .cardCover {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+}
+
+.blog-page .coverImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.blog-page .locationBadge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--primary-500);
+  color: white;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.blog-page .cardContent {
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.blog-page .courseTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--secondary-700);
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.4;
+}
+
+.blog-page .courseDescription {
+  font-size: 13px;
+  color: var(--neutral-500);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-md);
+  flex-grow: 1;
+}
+
+.blog-page .trainerInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px dashed var(--neutral-300);
+}
+
+.blog-page .trainerProfile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.blog-page .trainerImage {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary-100);
+}
+
+.blog-page .trainerName {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--secondary-500);
+}
+
+.blog-page .publishDate {
+  font-size: 12px;
+  color: var(--neutral-400);
+}
+
+.blog-page .cardFooter {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: auto;
+  padding-top: var(--spacing-md);
+}
+
+.blog-page .detailsBtn {
+  padding: 8px 16px;
+  font-size: 16px;
+}
+
+/* Pagination Styles */
+.blog-page .pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: var(--spacing-3xl);
+  gap: var(--spacing-sm);
+}
+
+.blog-page .pageItem {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 600;
+  color: var(--neutral-600);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.blog-page .pageItem:hover {
+  background-color: var(--neutral-100);
+  color: var(--secondary-900);
+}
+
+.blog-page .pageItem.active {
+  background-color: var(--primary-500);
+  color: white;
+}
+
+.blog-page .pageArrow {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-900);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.blog-page .pageArrow:hover {
+  color: var(--primary-500);
+}

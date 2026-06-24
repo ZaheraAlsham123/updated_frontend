@@ -1,0 +1,281 @@
+/* =====================================================================
+   أنماط غلاف الفلتر للجوال واللوحي (MobileFilterWrapper)
+   معزولة تحت الصنف الجذر .mobile-filter.
+   النمط: Bottom Sheet — لوحة سفلية تنزلق فوق المحتوى مع خلفية معتمة.
+   الاتجاه: RTL (يعتمد على dir الموروث من الصفحة).
+   ===================================================================== */
+
+.mobile-filter {
+  margin: 0 16px var(--spacing-xl);
+}
+
+/* ===================== زرّ فتح الفلتر ===================== */
+.mobile-filter .mfd-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  color: var(--secondary-900);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal),
+    transform var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-filter .mfd-trigger:hover {
+  border-color: var(--primary-500);
+  box-shadow: 0 6px 18px rgba(0, 156, 117, 0.15);
+}
+
+.mobile-filter .mfd-trigger:active {
+  transform: scale(0.99);
+}
+
+.mobile-filter .mfd-trigger__main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-filter .mfd-trigger__icon {
+  width: 22px;
+  height: 22px;
+  color: var(--primary-600);
+  flex-shrink: 0;
+}
+
+.mobile-filter .mfd-trigger__text {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mobile-filter .mfd-trigger__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--neutral-500);
+}
+
+.mobile-filter .mfd-trigger__chev {
+  width: 16px;
+  height: 16px;
+}
+
+/* ===================== الغلاف والخلفية المعتمة ===================== */
+.mobile-filter .mfd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mobile-filter .mfd-overlay.open {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mobile-filter .mfd-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 27, 46, 0.55);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.32s ease;
+}
+
+.mobile-filter .mfd-overlay.open .mfd-backdrop {
+  opacity: 1;
+}
+
+/* ===================== اللوحة السفلية ===================== */
+.mobile-filter .mfd-panel {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: 0 -12px 44px rgba(13, 27, 46, 0.28);
+  transform: translateY(101%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-filter .mfd-overlay.open .mfd-panel {
+  transform: translateY(0);
+}
+
+/* مقبض السحب */
+.mobile-filter .mfd-grabber {
+  width: 44px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--neutral-200);
+  margin: 10px auto 2px;
+  flex-shrink: 0;
+}
+
+/* ===================== الترويسة ===================== */
+.mobile-filter .mfd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px 14px;
+  border-bottom: 1px solid var(--neutral-100);
+  flex-shrink: 0;
+}
+
+.mobile-filter .mfd-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--secondary-900);
+}
+
+.mobile-filter .mfd-title svg {
+  width: 20px;
+  height: 20px;
+  color: var(--primary-600);
+}
+
+.mobile-filter .mfd-close {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: var(--neutral-50);
+  border-radius: 50%;
+  color: var(--secondary-700);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-filter .mfd-close:hover {
+  background: var(--neutral-100);
+  color: var(--secondary-900);
+}
+
+.mobile-filter .mfd-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ===================== الجسم القابل للتمرير ===================== */
+.mobile-filter .mfd-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 18px 20px;
+}
+
+/* تحييد مظهر «البطاقة» الخاص بالشريط الجانبي داخل اللوحة */
+.mobile-filter .mfd-body .sidebar {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  padding: 0;
+  position: static;
+  top: auto;
+}
+
+/* إخفاء زرّ التطبيق الداخلي — التذييل الثابت يوفّر إجراءً بديلاً */
+.mobile-filter .mfd-body .sidebarApply {
+  display: none;
+}
+
+/* تكبير عناصر الفلتر لتلائم اللمس */
+.mobile-filter .mfd-body .filterGroup h3 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.mobile-filter .mfd-body .filterLabel {
+  font-size: 15px;
+  padding: 7px 0;
+  margin-bottom: 2px;
+}
+
+.mobile-filter .mfd-body .filterLabel input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary-500);
+  flex-shrink: 0;
+}
+
+/* ===================== التذييل الثابت ===================== */
+.mobile-filter .mfd-footer {
+  display: flex;
+  gap: 12px;
+  padding: 14px 20px;
+  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--neutral-100);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.mobile-filter .mfd-reset {
+  flex: 0 0 38%;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--neutral-300);
+  background: var(--surface);
+  color: var(--secondary-700);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.mobile-filter .mfd-reset:hover {
+  background: var(--neutral-50);
+  border-color: var(--neutral-400);
+}
+
+.mobile-filter .mfd-apply {
+  flex: 1 1 auto;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--primary-500);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 156, 117, 0.25);
+  transition: background-color var(--transition-fast);
+}
+
+.mobile-filter .mfd-apply:hover {
+  background: var(--primary-600);
+}
+
+/* ===================== احترام تفضيل تقليل الحركة ===================== */
+@media (prefers-reduced-motion: reduce) {
+  .mobile-filter .mfd-panel,
+  .mobile-filter .mfd-backdrop {
+    transition: none;
+  }
+}
